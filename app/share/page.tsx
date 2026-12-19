@@ -4,16 +4,24 @@ import Link from "next/link";
 import Snow from "@/components/Snow";
 import Footer from "@/components/Footer";
 import StatusBadge from "@/components/StatusBadge";
-import { decodeShare, formatShareTime } from "@/lib/share";
+import { decodeShare, formatShareTime, tokenFromLocation } from "@/lib/share";
 
 const subscribe = (cb: () => void) => {
   window.addEventListener("hashchange", cb);
-  return () => window.removeEventListener("hashchange", cb);
+  window.addEventListener("popstate", cb);
+  return () => {
+    window.removeEventListener("hashchange", cb);
+    window.removeEventListener("popstate", cb);
+  };
 };
 
 export default function SharePage() {
-  const hash = useSyncExternalStore(subscribe, () => window.location.hash.slice(1), () => "");
-  const data = useMemo(() => (hash ? decodeShare(hash) : null), [hash]);
+  const token = useSyncExternalStore(
+    subscribe,
+    () => tokenFromLocation(window.location.search, window.location.hash),
+    () => "",
+  );
+  const data = useMemo(() => (token ? decodeShare(token) : null), [token]);
 
   return (
     <>
@@ -37,7 +45,9 @@ export default function SharePage() {
         ) : (
           <div className="glass p-8" role="status">
             <h2 className="text-2xl font-semibold">This link could not be read</h2>
-            <p className="mt-2 text-frost-200">Ask the person who shared it to send a fresh link.</p>
+            <p className="mt-2 text-frost-200">
+              The link may have been cut off when it was copied or sent. Ask the person who shared it to send a fresh link.
+            </p>
           </div>
         )}
         <Link href="/" className="btn btn-ghost self-start">Open WinterWise</Link>

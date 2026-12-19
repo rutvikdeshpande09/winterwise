@@ -35,3 +35,15 @@ export function formatShareTime(t: string): string {
   const h = Number(time.slice(0, 2));
   return `${date}, ${h % 12 === 0 ? 12 : h % 12}:00 ${h < 12 ? "am" : "pm"} (their local time)`;
 }
+
+/** Build the caregiver URL. Query string (not #fragment) so redirects and chat apps keep it. */
+export function shareUrl(origin: string, p: SharePayload): string {
+  return `${origin}/share?d=${encodeShare(p)}`;
+}
+
+/** Read a token from ?d=... (current) or #... (links made by earlier versions). */
+export function tokenFromLocation(search: string, hash: string): string {
+  const q = new URLSearchParams(search).get("d");
+  if (q) return q;
+  return hash.replace(/^#/, "");
+}

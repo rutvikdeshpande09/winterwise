@@ -1,12 +1,12 @@
 "use client";
 import { useState } from "react";
-import { encodeShare, type SharePayload } from "@/lib/share";
+import { shareUrl, type SharePayload } from "@/lib/share";
 
 export default function ShareButton({ payload }: { payload: SharePayload }) {
   const [msg, setMsg] = useState("");
 
   const share = async () => {
-    const url = `${window.location.origin}/share#${encodeShare(payload)}`;
+    const url = shareUrl(window.location.origin, payload);
     try {
       if (navigator.share) {
         await navigator.share({ title: "WinterWise status", url });

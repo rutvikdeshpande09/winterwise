@@ -41,9 +41,10 @@ Node 20+. No API keys, no database, no auth. Pushes to `main` auto-deploy on Ver
    **CAUTION**, otherwise **GO**. The top 3 to 5 tips, most serious first, form the checklist.
 5. **Best hour.** The same rules are run on every hourly forecast point between 8am and 6pm
    for the rest of today. The lowest-discomfort hour wins.
-6. **Caregiver share.** `/share#<token>` is a read-only page. The token sits in the URL
-   *fragment*, which browsers never send to a server, and contains only the status, the
-   checklist wording and the time. No side effects, no location.
+6. **Caregiver share.** `/share?d=<token>` is a read-only page. The token is generated in
+   your browser and contains only the status, the checklist wording and the time: no side
+   effects, no location, no name. It is a query string so redirects and chat apps keep it.
+   (Older `#token` links still open.)
 7. **Privacy.** Profile, place and ticked items live only in this browser. The only network
    calls are to Open-Meteo: coordinates for weather, a typed city name for search.
 
