@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --night-950: #08111d;
+  --night-900: #0e1b2c;
+  --night-800: #16283e;
+  --frost-50: #f2f8fd;
+  --frost-200: #c9d9e8;
+  --frost-300: #afc3d6;
+  --ice-400: #8fd3f4;
+  --aurora: #6fe3c1;
+  --go: #7ce8b0;
+  --caution: #ffd36b;
+  --stay: #ff9c9c;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-night-950: var(--night-950);
+  --color-night-900: var(--night-900);
+  --color-night-800: var(--night-800);
+  --color-frost-50: var(--frost-50);
+  --color-frost-200: var(--frost-200);
+  --color-frost-300: var(--frost-300);
+  --color-ice: var(--ice-400);
+  --color-aurora: var(--aurora);
+  --color-go: var(--go);
+  --color-caution: var(--caution);
+  --color-stay: var(--stay);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { background: var(--night-950); color-scheme: dark; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100dvh;
+  color: var(--frost-50);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  background:
+    radial-gradient(60rem 40rem at 15% -10%, rgba(111, 227, 193, 0.12), transparent 60%),
+    radial-gradient(50rem 40rem at 100% 0%, rgba(143, 211, 244, 0.14), transparent 60%),
+    linear-gradient(180deg, var(--night-950) 0%, var(--night-900) 55%, var(--night-800) 100%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3 { font-family: var(--font-display), system-ui, sans-serif; letter-spacing: -0.01em; }
+
+.glass {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1.75rem;
+  box-shadow: 0 20px 60px -20px rgba(0, 10, 30, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .glass { backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .glass { background: rgba(22, 40, 62, 0.92); }
+}
+
+:focus-visible { outline: 3px solid var(--ice-400); outline-offset: 3px; border-radius: 0.5rem; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 3.5rem; padding: 0 1.75rem; border-radius: 999px;
+  font-weight: 700; font-size: 1.125rem; cursor: pointer;
+  background: var(--ice-400); color: #04121f; border: 0;
+  transition: background .4s ease-out;
+}
+.btn:hover { background: #b4e4fa; }
+.btn:disabled { opacity: .7; cursor: progress; }
+.btn-ghost { background: transparent; color: var(--frost-50); border: 1px solid rgba(255,255,255,.3); }
+.btn-ghost:hover { background: rgba(255,255,255,.08); }
+
+@keyframes breathe { 0%,100% { opacity: .55; } 50% { opacity: .9; } }
+.breathe { animation: breathe 6s ease-in-out infinite; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .7s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
