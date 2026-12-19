@@ -136,11 +136,15 @@ export function bestHour(
 
 // ---- "Why this status?" -------------------------------------------------
 
-const METRIC_TEXT: Record<Metric, (op: Clause["op"], v: number | boolean) => string> = {
-  feelsC: (op, v) => `Feels-like temperature is ${v}°C ${op === "<=" || op === "<" ? "or colder" : "or warmer"}`,
-  tempC: (op, v) => `Air temperature is ${v}°C ${op === "<=" || op === "<" ? "or colder" : "or warmer"}`,
-  windKmh: (op, v) => `Wind is ${v} km/h ${op === ">=" || op === ">" ? "or stronger" : "or lighter"}`,
-  precipMm: (op, v) => `Precipitation is ${v} mm ${op === ">=" || op === ">" ? "or more" : "or less"}`,
+type UnitsArg = "F" | "C";
+const tt = (c: number, u: UnitsArg) => (u === "F" ? `${Math.round((c * 9) / 5 + 32)}°F` : `${c}°C`);
+const ww = (k: number, u: UnitsArg) => (u === "F" ? `${Math.round(k * 0.621371)} mph` : `${k} km/h`);
+const pp = (m: number, u: UnitsArg) => (u === "F" ? `${(m / 25.4).toFixed(2)} in` : `${m} mm`);
+const METRIC_TEXT: Record<Metric, (op: Clause["op"], v: number | boolean, u: UnitsArg) => string> = {
+  feelsC: (op, v, u) => `Feels-like temperature is ${tt(v as number, u)} ${op === "<=" || op === "<" ? "or colder" : "or warmer"}`,
+  tempC: (op, v, u) => `Air temperature is ${tt(v as number, u)} ${op === "<=" || op === "<" ? "or colder" : "or warmer"}`,
+  windKmh: (op, v, u) => `Wind is ${ww(v as number, u)} ${op === ">=" || op === ">" ? "or stronger" : "or lighter"}`,
+  precipMm: (op, v, u) => `Precipitation is ${pp(v as number, u)} ${op === ">=" || op === ">" ? "or more" : "or less"}`,
   snow: (_o, v) => (v ? "It is snowing" : "It is not snowing"),
   freezingPrecip: (_o, v) => (v ? "Freezing rain or drizzle is falling" : "No freezing rain"),
   fog: (_o, v) => (v ? "It is foggy" : "It is not foggy"),
@@ -148,8 +152,8 @@ const METRIC_TEXT: Record<Metric, (op: Clause["op"], v: number | boolean) => str
   isDay: (_o, v) => (v ? "It is daytime" : "It is night"),
 };
 
-export function describeClause(cl: Clause): string {
-  return METRIC_TEXT[cl.metric](cl.op, cl.value);
+export function describeClause(cl: Clause, u: UnitsArg = "C"): string {
+  return METRIC_TEXT[cl.metric](cl.op, cl.value, u);
 }
 
 export interface Reason {
@@ -162,7 +166,7 @@ export interface Reason {
 }
 
 /** Which rules fired, in plain words. Used by the "Why this status?" panel. */
-export function explain(sideEffects: SideEffectId[], c: Conditions): Reason[] {
+export function explain(sideEffects: SideEffectId[], c: Conditions, u: UnitsArg = "C"): Reason[] {
   const active = new Set<string>(["any", ...sideEffects]);
   const label = (id: string) => SIDE_EFFECTS.find((s) => s.id === id)?.label ?? id;
   return RULES.filter((r) => active.has(r.sideEffect) && r.condition.every((cl) => clauseMatches(c, cl)))
@@ -171,7 +175,46 @@ export function explain(sideEffects: SideEffectId[], c: Conditions): Reason[] {
       id: r.id,
       severity: r.severity,
       who: r.sideEffect === "any" ? "For everyone" : `Because you chose: ${label(r.sideEffect)}`,
-      when: r.condition.map(describeClause),
+      when: r.condition.map((cl) => describeClause(cl, u)),
       tip: r.tip,
     }));
+}
+
+
+// ---- week ahead ---------------------------------------------------------
+
+export interface DayOutlook {
+  date: string; // "2026-12-18"
+  status: Status; // the most serious daytime (8am-5pm) status that day
+  goHours: number; // how many daytime hours are GO
+  bestHour: number | null;
+  minFeelsC: number;
+  maxFeelsC: number;
+}
+
+/** One summary per day, from hourly data. Today only counts hours that are left. */
+export function weekOutlook(sideEffects: SideEffectId[], hours: (Conditions & { time: string; hour: number })[], nowIso: string): DayOutlook[] {
+  const byDay = new Map<string, typeof hours>();
+  for (const h of hours) {
+    const d = h.time.slice(0, 10);
+    byDay.set(d, [...(byDay.get(d) ?? []), h]);
+  }
+  const order: Record<Status, number> = { GO: 0, CAUTION: 1, "STAY IN": 2 };
+  const out: DayOutlook[] = [];
+  for (const [date, hs] of byDay) {
+    let day = hs.filter((h) => h.hour >= 8 && h.hour <= 17 && h.time >= nowIso);
+    if (day.length === 0) day = hs.filter((h) => h.hour >= 8 && h.hour <= 17);
+    if (day.length === 0) continue;
+    let worst: Status = "GO", go = 0, best: { hour: number; score: number } | null = null;
+    for (const h of day) {
+      const { status } = evaluate(sideEffects, { ...h, isDay: true });
+      if (order[status] > order[worst]) worst = status;
+      if (status === "GO") go++;
+      const score = discomfort(h, status);
+      if (!best || score < best.score) best = { hour: h.hour, score };
+    }
+    const fl = hs.map((h) => h.feelsC);
+    out.push({ date, status: worst, goHours: go, bestHour: best?.hour ?? null, minFeelsC: Math.min(...fl), maxFeelsC: Math.max(...fl) });
+  }
+  return out.slice(0, 7);
 }

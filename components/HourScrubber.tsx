@@ -1,7 +1,8 @@
 "use client";
 import { evaluate, type Status } from "@/lib/rules";
 import type { SideEffectId } from "@/lib/profile";
-import { cToF, type HourPoint } from "@/lib/weather";
+import { fmtTemp, fmtTempAlt, useUnits } from "@/lib/units";
+import type { HourPoint } from "@/lib/weather";
 import { hourName } from "@/lib/time";
 import { useMemo } from "react";
 
@@ -18,13 +19,14 @@ interface Props {
 
 export default function HourScrubber({ hours, sideEffects, selected, onSelect, bestIndex, todayKey }: Props) {
   const statuses = useMemo(() => hours.map((h) => evaluate(sideEffects, h).status), [hours, sideEffects]);
+  const [u] = useUnits();
   const cur = hours[selected];
   const name = hourName(cur.time, selected, todayKey);
   return (
     <section aria-labelledby="scrub-h" className="glass p-5 sm:p-6">
       <h2 id="scrub-h" className="text-xl font-semibold">Scrub through the day</h2>
       <p className="mt-1 text-frost-200">
-        <span className="font-bold">{name}</span>: {statuses[selected]}, feels like {Math.round(cur.feelsC)}°C / {cToF(cur.feelsC)}°F
+        <span className="font-bold">{name}</span>: {statuses[selected]}, feels like {fmtTemp(cur.feelsC, u)} / {fmtTempAlt(cur.feelsC, u)}
       </p>
       <input
         type="range"

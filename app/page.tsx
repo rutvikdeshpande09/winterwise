@@ -16,20 +16,25 @@ import WeatherCard from "@/components/WeatherCard";
 import WhyPanel from "@/components/WhyPanel";
 import { EMPTY_PROFILE, type Profile, type SideEffectId } from "@/lib/profile";
 import type { Place } from "@/lib/location";
-import { bestHour, evaluate, explain, type Conditions } from "@/lib/rules";
+import { bestHour, evaluate, explain, weekOutlook, type Conditions } from "@/lib/rules";
+import AmbientSound from "@/components/AmbientSound";
+import Timeline from "@/components/Timeline";
+import WeekAhead from "@/components/WeekAhead";
 import { useLocalStorage } from "@/lib/storage";
 import { hourName } from "@/lib/time";
 import { describeCode, fetchWeather, snowAmount, type Weather } from "@/lib/weather";
+import { fmtTemp, fmtWind, useUnits } from "@/lib/units";
+import UnitToggle from "@/components/UnitToggle";
 import { useEffect, useMemo, useState } from "react";
 
 const IDLE_SCENE: SceneParams = { status: "IDLE", windKmh: 6, snow: 0.35, fog: false, feelsC: -5, isDay: false };
 
 interface CachedWeather { lat: number; lon: number; weather: Weather }
 
-function hudLine(place: Place, when: string, c: Conditions) {
+function hudLine(place: Place, when: string, c: Conditions, u: "F" | "C") {
   const lat = `${Math.abs(place.latitude).toFixed(2)}°${place.latitude >= 0 ? "N" : "S"}`;
   const lon = `${Math.abs(place.longitude).toFixed(2)}°${place.longitude >= 0 ? "E" : "W"}`;
-  return `${lat} ${lon} · ${when.toUpperCase()} · FEELS ${Math.round(c.feelsC)}°C · WIND ${Math.round(c.windKmh)} KM/H`;
+  return `${lat} ${lon} · ${when.toUpperCase()} · FEELS ${fmtTemp(c.feelsC, u)} · WIND ${fmtWind(c.windKmh, u).toUpperCase()}`;
 }
 
 export default function Home() {
@@ -40,6 +45,8 @@ export default function Home() {
   const [wxError, setWxError] = useState(false);
   const [reload, setReload] = useState(0);
   const [hourIdx, setHourIdx] = useState(0);
+  const [units] = useUnits();
+  const [scene3d, setScene3d] = useLocalStorage<boolean>("winterwise.scene3d", true);
 
   useEffect(() => {
     if (!place) return;
@@ -78,11 +85,12 @@ export default function Home() {
     const best = bestHour(profile.sideEffects, weather.hourly);
     return {
       evaluation: evaluate(profile.sideEffects, cond),
-      reasons: explain(profile.sideEffects, cond),
+      reasons: explain(profile.sideEffects, cond, units),
       best,
+      week: weekOutlook(profile.sideEffects, weather.week ?? weather.hourly, weather.localTime),
       bestIndex: best ? weather.hourly.findIndex((h) => h.time === best.time) : -1,
     };
-  }, [weather, cond, profile.sideEffects]);
+  }, [weather, cond, profile.sideEffects, units]);
 
   const scene = useMemo<SceneParams>(
     () =>
@@ -105,10 +113,17 @@ export default function Home() {
 
   return (
     <>
-      <div className="print:hidden"><SceneBackdrop params={scene} /></div>
+      <div className="print:hidden"><SceneBackdrop params={scene} calm={!scene3d} /></div>
       <main className="relative z-10 mx-auto flex w-full min-w-0 max-w-6xl flex-col gap-12 px-5 py-8 sm:py-12 print:hidden">
-        <header>
+        <header className="flex flex-wrap items-center justify-between gap-3">
           <p className="inline-block rounded-full bg-night-950/70 px-4 py-1 font-display text-xl font-semibold text-ice">WinterWise</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <UnitToggle />
+            <button type="button" aria-pressed={scene3d} onClick={() => setScene3d(!scene3d)} className="btn btn-ghost !min-h-[2.75rem] !px-4 !text-base">
+              {scene3d ? "3D scene: on" : "3D scene: off"}
+            </button>
+            <AmbientSound windKmh={scene.windKmh} />
+          </div>
         </header>
 
         {!profile.onboarded ? (
@@ -143,7 +158,7 @@ export default function Home() {
               {!weather && !wxError && <p role="status" className="glass p-6">Checking the sky…</p>}
               {weather && plan && cond && (
                 <>
-                  <StatusBadge status={plan.evaluation.status} reason={plan.evaluation.reason} hud={hudLine(place, when, cond)} />
+                  <StatusBadge status={plan.evaluation.status} reason={plan.evaluation.reason} hud={hudLine(place, when, cond, units)} />
                   <HourScrubber
                     hours={weather.hourly}
                     sideEffects={profile.sideEffects}
@@ -167,6 +182,8 @@ export default function Home() {
                   </div>
                   <Tilt><Checklist tips={plan.evaluation.tips} dayKey={todayKey} /></Tilt>
                 </div>
+                <Timeline hours={weather.hourly} sideEffects={profile.sideEffects} selected={idx} onSelect={setHourIdx} todayKey={todayKey} />
+                <WeekAhead days={plan.week} />
                 <HourlyStrip hours={weather.hourly} selected={idx} onSelect={setHourIdx} todayKey={todayKey} />
                 <div className="grid gap-6 sm:grid-cols-2">
                   <ShareButton

@@ -21,6 +21,7 @@ export interface Weather {
   isDay: boolean;
   localTime: string; // current local hour "2026-12-18T14:00"
   hourly: HourPoint[]; // from the current hour through the next 24h
+  week: HourPoint[]; // every hour from now through ~7 days, for the week-ahead view
 }
 
 export async function fetchWeather(p: Pick<Place, "latitude" | "longitude">, signal?: AbortSignal): Promise<Weather> {
@@ -31,7 +32,7 @@ export async function fetchWeather(p: Pick<Place, "latitude" | "longitude">, sig
     hourly: "temperature_2m,apparent_temperature,wind_speed_10m,precipitation,precipitation_probability,weather_code,is_day",
     wind_speed_unit: "kmh",
     timezone: "auto",
-    forecast_days: "3",
+    forecast_days: "7",
   });
   const res = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`, { signal });
   if (!res.ok) throw new Error("Weather request failed");
@@ -60,6 +61,7 @@ export async function fetchWeather(p: Pick<Place, "latitude" | "longitude">, sig
     isDay: d.current.is_day === 1,
     localTime,
     hourly: all.slice(start, start + 24),
+    week: all.slice(start),
   };
 }
 

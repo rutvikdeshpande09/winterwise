@@ -10,7 +10,7 @@ const Scene3D = dynamic(() => import("./Scene3D"), { ssr: false });
  * Loads the 3D snow scene after first paint. Without a real GPU it shows light 2D snow instead,
  * and says so, with a button to try 3D anyway.
  */
-export default function SceneBackdrop({ params }: { params: SceneParams }) {
+export default function SceneBackdrop({ params, calm = false }: { params: SceneParams; calm?: boolean }) {
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState<SceneFailReason | null>(null);
   const fail = useCallback((r: SceneFailReason) => setFailed(r), []);
@@ -24,6 +24,7 @@ export default function SceneBackdrop({ params }: { params: SceneParams }) {
     return () => window.clearTimeout(id);
   }, []);
 
+  if (calm) return <Snow />;
   if (failed) {
     return (
       <>

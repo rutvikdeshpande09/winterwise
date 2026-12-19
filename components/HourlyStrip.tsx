@@ -1,9 +1,12 @@
+"use client";
+import { fmtTemp, fmtWind, useUnits } from "@/lib/units";
 import { describeCode, type HourPoint } from "@/lib/weather";
 import { hourName } from "@/lib/time";
 
 export default function HourlyStrip({
   hours, selected, onSelect, todayKey,
 }: { hours: HourPoint[]; selected: number; onSelect: (i: number) => void; todayKey: string }) {
+  const [u] = useUnits();
   return (
     <section aria-labelledby="hr" className="glass min-w-0 p-6 sm:p-8">
       <h2 id="hr" className="text-xl font-semibold text-frost-200">Next 24 hours (tap an hour)</h2>
@@ -19,14 +22,14 @@ export default function HourlyStrip({
               }`}
             >
               <span className="block text-base text-frost-300">{hourName(h.time, i, todayKey)}</span>
-              <span className="block text-2xl font-semibold">{Math.round(h.feelsC)}°</span>
+              <span className="block text-2xl font-semibold">{fmtTemp(h.feelsC, u, true)}°</span>
               <span className="block text-sm text-frost-300">{describeCode(h.code).label}</span>
-              <span className="block text-sm text-frost-300">{Math.round(h.windKmh)} km/h</span>
+              <span className="block text-sm text-frost-300">{fmtWind(h.windKmh, u)}</span>
             </button>
           </li>
         ))}
       </ol>
-      <p className="text-sm text-frost-300">Temperatures shown are &ldquo;feels like&rdquo; in °C.</p>
+      <p className="text-sm text-frost-300">Temperatures shown are &ldquo;feels like&rdquo; in {u === "F" ? "°F" : "°C"}.</p>
     </section>
   );
 }

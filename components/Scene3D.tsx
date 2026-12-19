@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { buildConifer } from "./treeGeometry";
 import {
-  AdditiveBlending, BackSide, BufferAttribute, BufferGeometry, CanvasTexture, Color, ConeGeometry, DirectionalLight,
+  AdditiveBlending, BackSide, BufferAttribute, BufferGeometry, CanvasTexture, Color, DirectionalLight,
   DoubleSide, Float32BufferAttribute, FogExp2, Group, HemisphereLight, InstancedMesh, Material, Mesh, MeshBasicMaterial,
-  MeshLambertMaterial, MeshStandardMaterial, Object3D, PerspectiveCamera, PlaneGeometry, Points, RepeatWrapping, Scene,
+  MeshStandardMaterial, Object3D, PerspectiveCamera, PlaneGeometry, Points, RepeatWrapping, Scene,
   ShaderMaterial, SphereGeometry, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from "three";
 
@@ -118,7 +119,7 @@ void main(){ vUv = uv; vec3 p = position; p.y += sin(p.x*0.12 + uTime*0.3)*3.0; 
   gl_Position = projectionMatrix * modelViewMatrix * vec4(p,1.0); }`;
 const AURORA_FRAG = `varying vec2 vUv; uniform float uTime; uniform vec3 uA; uniform vec3 uB; uniform float uI;
 void main(){
-  float curtain = smoothstep(0.0,0.22,vUv.y) * (1.0 - smoothstep(0.3,1.0,vUv.y));
+  float curtain = smoothstep(0.0,0.22,vUv.y) * (1.0 - smoothstep(0.3,1.0,vUv.y)) * smoothstep(0.0,0.18,vUv.x) * (1.0 - smoothstep(0.82,1.0,vUv.x));
   float bands = 0.55 + 0.45*sin(vUv.x*20.0 + uTime*0.6 + sin(vUv.x*5.0 + uTime*0.2)*2.0);
   gl_FragColor = vec4(mix(uA, uB, vUv.y), curtain*bands*uI);
 }`;
@@ -280,36 +281,65 @@ export default function Scene3D({ params, onFail }: { params: SceneParams; onFai
       if (cancelled) return abort();
 
       // ---- pines (snow-laden), instanced ----
-      const treeMax = small ? 70 : 140;
+      const treeMax = small ? 90 : 200;
       const spots: { x: number; z: number; s: number; r: number }[] = [];
       for (let tries = 0; tries < 2500 && spots.length < treeMax; tries++) {
         const x = (Math.random() - 0.5) * 190, z = (Math.random() - 0.5) * 190, rr = Math.hypot(x, z + 10);
-        if (rr < 16 || rr > 95) continue;
+        if (rr < 9 || rr > 95) continue;
         if (Math.abs(x) < 7 && z > -30) continue;
         if (fbm(x * 0.03 + 9, z * 0.03 - 4, 3) < 0.52) continue;
-        spots.push({ x, z, s: 0.9 + Math.random() * 1.4, r: Math.random() * 6 });
+        spots.push({ x, z, s: 0.85 + Math.random() * 1.0, r: Math.random() * 6 });
       }
-      const tiers = [{ r: 1.5, h: 2.2, y: 1.1 }, { r: 1.15, h: 1.9, y: 2.3 }, { r: 0.8, h: 1.6, y: 3.4 }];
       const treeMeshes: InstancedMesh[] = [];
       const dummy = new Object3D();
-      const barkMat = new MeshLambertMaterial({ color: 0x17332f });
-      const snowMat = new MeshLambertMaterial({ color: 0xe6eff7 });
-      tiers.forEach((t) => {
-        const dark = new InstancedMesh(new ConeGeometry(t.r, t.h, 7), barkMat, spots.length);
-        const white = new InstancedMesh(new ConeGeometry(t.r * 0.9, t.h * 0.62, 7), snowMat, spots.length);
-        spots.forEach((sp, i) => {
-          const y0 = terrainHeight(sp.x, sp.z) - 0.1;
-          dummy.position.set(sp.x, y0 + t.y * sp.s, sp.z);
-          dummy.rotation.set(0, sp.r, 0);
-          dummy.scale.setScalar(sp.s);
+      const treeU = { uTime: { value: 0 }, uSway: { value: 0.3 } };
+      const treeMat = new MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0 });
+      treeMat.onBeforeCompile = (sh) => {
+        sh.uniforms.uTime = treeU.uTime;
+        sh.uniforms.uSway = treeU.uSway;
+        sh.vertexShader = sh.vertexShader
+          .replace("#include <common>", "#include <common>\nuniform float uTime; uniform float uSway;")
+          .replace(
+            "#include <begin_vertex>",
+            `#include <begin_vertex>
+            float hh = clamp(position.y / 7.0, 0.0, 1.2);
+            vec4 ip = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+            float ph = ip.x * 0.11 + ip.z * 0.17;
+            float sw = (sin(uTime * 1.1 + ph) * 0.6 + sin(uTime * 2.3 + ph * 1.7 + position.x) * 0.25) * uSway;
+            transformed.x += sw * hh * hh * 0.35;
+            transformed.z += sw * hh * hh * 0.12;
+            transformed.y += sin(uTime * 1.7 + position.x * 3.0 + ph) * uSway * 0.015 * hh * length(position.xz);`,
+          );
+      };
+      const shapes = [
+        { height: 6.2, radius: 1.75, whorls: 14, perWhorl: 9, droop: 0.5, snow: 0.72, seed: 11 }, // tall spruce
+        { height: 4.6, radius: 2.1, whorls: 11, perWhorl: 9, droop: 0.38, snow: 0.6, seed: 23 }, // broad fir
+        { height: 5.4, radius: 1.45, whorls: 13, perWhorl: 7, droop: 0.62, snow: 0.42, seed: 37 }, // sparse, heavy drooping
+      ];
+      const geos = shapes.map((sh) => buildConifer(sh));
+      const groups: typeof spots[] = [[], [], []];
+      spots.forEach((sp, i) => groups[i % 3].push(sp));
+      // small saplings between the big trees, reusing the same geometry
+      const sap: typeof spots = [];
+      for (let tries = 0; tries < 400 && sap.length < (small ? 30 : 70); tries++) {
+        const x = (Math.random() - 0.5) * 110, z = (Math.random() - 0.5) * 110 - 10;
+        if (Math.hypot(x, z + 10) < 10 || (Math.abs(x) < 6 && z > -25)) continue;
+        sap.push({ x, z, s: 0.22 + Math.random() * 0.22, r: Math.random() * 6 });
+      }
+      geos.forEach((geo, gi) => {
+        const list = [...groups[gi], ...sap.filter((_, i) => i % 3 === gi)];
+        const mesh = new InstancedMesh(geo, treeMat, list.length);
+        list.forEach((sp, i) => {
+          dummy.position.set(sp.x, terrainHeight(sp.x, sp.z) - 0.05, sp.z);
+          dummy.rotation.set((Math.random() - 0.5) * 0.06, sp.r, (Math.random() - 0.5) * 0.06);
+          const sy = sp.s * (0.95 + Math.random() * 0.2);
+          dummy.scale.set(sp.s, sy, sp.s);
           dummy.updateMatrix();
-          dark.setMatrixAt(i, dummy.matrix);
-          dummy.position.y = y0 + (t.y + t.h * 0.2) * sp.s;
-          dummy.updateMatrix();
-          white.setMatrixAt(i, dummy.matrix);
+          mesh.setMatrixAt(i, dummy.matrix);
         });
-        scene.add(dark, white);
-        treeMeshes.push(dark, white);
+        mesh.frustumCulled = false;
+        scene.add(mesh);
+        treeMeshes.push(mesh);
       });
       await tick();
       if (cancelled) return abort();
@@ -490,6 +520,8 @@ export default function Scene3D({ params, onFail }: { params: SceneParams; onFai
         const gustWave = 1 + 0.35 * Math.sin(t * 0.37) + 0.25 * Math.sin(t * 0.91 + 1.3) + gust * 1.5;
         const windX = -(windNow + 0.4 + ptr.x * 0.8) * gustWave;
         const windZ = (windNow * 0.25 + ptr.y * 0.3) * gustWave;
+        treeU.uTime.value = t;
+        treeU.uSway.value = 0.25 + windNow * 0.22 + gust * 0.5;
         flakeMat.uniforms.uTime.value = t;
         flakeMat.uniforms.uWind.value.set(windX, windZ);
         flakeMat.uniforms.uFall.value = 1.2 + snowNow * 0.9;
