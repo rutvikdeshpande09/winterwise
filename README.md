@@ -60,9 +60,9 @@ See [`docs/design-system.md`](docs/design-system.md). Arctic frosted-glass look,
 Atkinson Hyperlegible, 18px+ body, AA contrast, mobile-first.
 
 The background is a real-time 3D scene (three.js) built from code, with no external 3D assets:
-a procedural igloo on low-poly hills under an aurora. It is driven by the data.
+a procedural snowy forest with dunes, pines, aurora and GPU snowfall. It is driven by the data.
 
-- The igloo, doorway and aurora glow **green / amber / rose** to match GO / CAUTION / STAY IN.
+- The horizon, aurora and glints tint **green / amber / rose** to match GO / CAUTION / STAY IN.
 - Snow density follows precipitation and snow codes, drift follows wind speed, fog follows
   fog codes.
 - The camera responds to the pointer and dollies in as you scroll. Cards tilt toward the mouse.

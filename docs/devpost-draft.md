@@ -6,7 +6,7 @@ Character and word limits were counted in code. Edit freely. Items in [brackets]
 **Project name** (10/60): WinterWise
 
 **Elevator pitch** (198/200):
-WinterWise turns live weather into a winter safety plan for cancer patients: pick your side effects and a glowing 3D igloo shows GO, CAUTION or STAY IN, with a checklist and the best hour to go out.
+WinterWise turns live weather into a winter safety plan for cancer patients: pick your side effects and a live 3D snowfall shows GO, CAUTION or STAY IN, with a checklist and the best hour to go out.
 
 ## Project story (paste into "About the project", Markdown)
 
@@ -20,7 +20,7 @@ WinterWise turns your treatment side effects and the live local weather into a c
 
 - **Tell us about your winter.** Tick any of six side effects: cold sensitivity, numbness or neuropathy, a weakened immune system, dry or fragile skin, hair loss, fatigue or dizziness.
 - **Share where you are.** Use your location, or search for a city.
-- **Get your status.** A large **GO / CAUTION / STAY IN** badge is the first thing you see. It uses a word, an icon and a sentence, never colour alone. Beside it, a 3D igloo glows green, amber or rose to match, and the snow, wind and fog around it follow the live forecast.
+- **Get your status.** A large **GO / CAUTION / STAY IN** badge is the first thing you see. It uses a word, an icon and a sentence, never colour alone. Behind it, a realistic 3D snowy forest tints green, amber or rose to match, and the snowfall, wind, fog and time of day follow the live forecast. Scrub through the day to see each hour's status.
 - **Follow a short checklist.** Three to five general tips, most important first, that you can tick off.
 - **Find the best hour.** We check each hour from 8am to 6pm and suggest the gentlest window to go outside.
 - **Keep a caregiver in the loop.** One tap makes a read-only link with only the status and the checklist. No health details, no location.
@@ -35,7 +35,7 @@ WinterWise turns your treatment side effects and the live local weather into a c
 ## Challenges we ran into
 - **Saying something useful without giving medical advice.** We kept every tip general and conservative, labelled the app clearly as "Not medical advice", and marked every tip for clinical verification instead of presenting it as fact.
 - **Sharing without leaking.** A caregiver link must not reveal a diagnosis. We wrote tips in neutral action language and put only the status and the checklist in the link. Our first version put it in the URL fragment, and some apps dropped it, so we moved it to a query string and tested it again.
-- **Adding 3D without hurting readability or speed.** A procedural igloo, aurora and snow had to stay readable behind text and fast on phones. We darkened the glass and the scene on scroll, compile shaders asynchronously, cap the frame rate, and fall back to 2D when there is no real GPU.
+- **Adding 3D without hurting readability or speed.** A procedural snow landscape, pines, aurora and 16,000 GPU snowflakes had to stay readable behind text and fast on phones. We darkened the glass and the scene on scroll, compile shaders asynchronously, cap the frame rate, and fall back to 2D when there is no real GPU.
 - **Designing for tired, cold-numb and low-vision users.** That meant big type, big targets, calm motion, and a hero status that is readable at a glance.
 
 ## Accomplishments that we're proud of
@@ -72,7 +72,7 @@ WinterWise helps people in cancer treatment get through winter more safely and c
 
 A patient ticks the side effects that apply to them and shares their location, using the browser's geolocation or a city search. WinterWise fetches live conditions and a 24-hour forecast from Open-Meteo and runs them through a transparent, data-driven rules engine. The result is a large GO / CAUTION / STAY IN status, a short checklist of three to five gentle, general tips, and the best hour of the day to go outside. A caregiver can receive a read-only link that shows only the status and the checklist, never health details or location.
 
-An interactive 3D arctic scene reacts to the data: the igloo glows green, amber or rose to match the status, and snow, wind and fog follow the forecast. The interface is designed for people who may be tired, cold-numb or low-vision: 18px+ text, high-contrast colours, large touch targets, a status that never relies on colour alone, and calm motion that respects reduced-motion settings.
+An interactive 3D arctic scene reacts to the data: the snowy landscape tints green, amber or rose to match the status, and snow, wind, fog and daylight follow the forecast. The interface is designed for people who may be tired, cold-numb or low-vision: 18px+ text, high-contrast colours, large touch targets, a status that never relies on colour alone, and calm motion that respects reduced-motion settings.
 
 Privacy is built in. There are no accounts and no database. Side effects, location and checklist progress stay in the browser's localStorage, and the only outside requests go to Open-Meteo for weather and city search.
 
