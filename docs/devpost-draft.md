@@ -72,17 +72,17 @@ Next.js, React, TypeScript, Tailwind CSS, Node.js, Vercel, GitHub, Open-Meteo Fo
 - Gallery (3:2, 1500x1000), in `docs/gallery/`: `1-caution.png`, `2-go.png`, `3-stay-in.png`, `4-landing.png`, `5-your-plan.png`, `6-day-and-week.png`. They use simulated weather so all three states can be shown.
 - Video demo link: [YouTube or Vimeo URL after you upload]
 
-## Abstract (293/300 words)
+## Abstract (295/300 words)
 
 WinterWise helps people in cancer treatment get through winter more safely. Cold, wind, snow and ice affect people differently depending on their side effects: numb hands and feet, a weakened immune system, fragile skin, hair loss, or fatigue and dizziness. Weather apps give everyone one answer.
 
-A patient ticks the side effects that apply and shares a location, by browser geolocation or city search. WinterWise fetches live conditions and a seven-day forecast from Open-Meteo and runs them through a transparent, data-driven rules engine. The result is a large GO / CAUTION / STAY IN status, a short checklist of three to five gentle tips, and the best hour to go outside. A scrubber, a 24-hour chart, a morning-to-night timeline and a week-ahead view show how the status changes. A "Why this status?" panel lists exactly which rules fired. A caregiver can open a read-only link (status and checklist only, kept in the link, never stored), and the plan can be printed for appointments.
+A patient ticks the side effects that apply and shares a location, by browser geolocation or city search. WinterWise fetches live conditions and a seven-day forecast from Open-Meteo and runs them through a transparent, data-driven rules engine. The result is a large GO / CAUTION / STAY IN status, a short checklist of three to five gentle tips, and the best hour to go outside. A scrubber, a 24-hour chart, a morning-to-night timeline and a week-ahead view show how the status changes. A "Why this status?" panel lists exactly which rules fired. A caregiver can open a read-only link, and the plan can be printed for appointments.
 
 A real-time 3D snowy forest, built from code with no external assets, reacts to the data. It tints green, amber or rose with the status, while snowfall, wind, fog, daylight and an aurora follow the forecast. The interface suits people who may be tired, cold-numb or low-vision: 18px+ text, AA contrast, large touch targets, a status that never relies on colour alone, a Fahrenheit/Celsius switch, a 3D off switch, and reduced-motion support. It works offline from the last saved forecast.
 
 Privacy is built in: no accounts, no database. Everything stays in the browser, and the only outside requests go to Open-Meteo.
 
-Every rule lives in one JSON file so a clinician can review it. Eight of 28 tips are compared with the OncoLink or National Cancer Institute page they cite; the rest are marked for verification. WinterWise is a support tool, not medical advice.
+Every rule lives in one JSON file so a clinician can review it. Eight of 28 tips are compared with the OncoLink or NCI page they cite; the rest are marked for verification. WinterWise is a support tool, not medical advice.
 
 ## Additional info
 - Category: Patient Experience & Support
