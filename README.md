@@ -6,10 +6,11 @@ to go outside, all based on live local weather.
 
 Built for the CodeTheCure Winter Hackathon, **Patient Experience & Support** track.
 
-**Live demo:** https://winterwise-seven.vercel.app
+**Live demo:** https://winterwise2026.vercel.app
 
-> **Not medical advice. Contact your care team.** All tips are general and conservative, and
-> are still marked `TODO-VERIFY` (see the end of this file).
+> **Not medical advice. Contact your care team.** All tips are general and conservative. 7 of
+> 28 were compared with the OncoLink page they cite; 21 are still `TODO-VERIFY` and none has been
+> reviewed by a clinician (see the end of this file).
 
 ## Setup
 
@@ -18,6 +19,7 @@ npm install
 npm run dev                  # http://localhost:3000
 npm run build && npm start   # production check
 npm run lint
+npm test                     # Vitest: rules engine, share link, units, week outlook
 ```
 
 Node 20+. No API keys, no database, no auth. Pushes to `main` auto-deploy on Vercel.
@@ -30,9 +32,9 @@ Screenshots use simulated weather so all three states can be shown.
 |---|---|---|
 | ![CAUTION](docs/gallery/1-caution.png) | ![GO](docs/gallery/2-go.png) | ![STAY IN](docs/gallery/3-stay-in.png) |
 
-| Onboarding | Your plan |
-|---|---|
-| ![Onboarding](docs/gallery/4-onboarding.png) | ![Your plan](docs/gallery/5-your-plan.png) |
+| Landing | Your plan | Day and week |
+|---|---|---|
+| ![Landing](docs/gallery/4-landing.png) | ![Your plan](docs/gallery/5-your-plan.png) | ![Day and week](docs/gallery/6-day-and-week.png) |
 
 ## How it works
 
@@ -40,7 +42,8 @@ Screenshots use simulated weather so all three states can be shown.
    system, dry/fragile skin, hair loss, fatigue/dizziness. Saved in `localStorage`.
 2. **Location.** Browser geolocation, or city search via the Open-Meteo geocoding API.
 3. **Weather.** Open-Meteo forecast: temperature, feels-like, wind, precipitation, weather
-   code and 24 hourly points. Rules use metric units; the UI shows °C and °F.
+   code, day/night and seven days of hourly points. Rules use metric units; the UI shows °F/mph or
+   °C/km/h (toggle, saved on the device).
 4. **Rules engine.** `data/rules.json` holds `{sideEffect, condition, severity, tip, source}`
    (plus an `id` and a `verify: "TODO-VERIFY"` marker). `lib/rules.ts` keeps the rules that
    match the profile and the weather. Any `stay` hit gives **STAY IN**, any `caution` gives
@@ -51,7 +54,10 @@ Screenshots use simulated weather so all three states can be shown.
    your browser and contains only the status, the checklist wording and the time: no side
    effects, no location, no name. It is a query string so redirects and chat apps keep it.
    (Older `#token` links still open.)
-7. **Privacy.** Profile, place and ticked items live only in this browser. The only network
+7. **Explore the day.** A scrubber, a 24-hour chart, a morning-to-night timeline and a week-ahead
+   view all re-run the same rules on each hour. "Why this status?" lists the rules that fired.
+   The plan can be printed as a one-page PDF. The last forecast is cached for offline use.
+8. **Privacy.** Profile, place and ticked items live only in this browser. The only network
    calls are to Open-Meteo: coordinates for weather, a typed city name for search.
 
 ## Design and 3D
@@ -73,8 +79,12 @@ to light 2D canvas snow when WebGL is missing or only software-rendered (no real
 still frame when `prefers-reduced-motion` is on. A darker glass layer and a scroll-driven scrim keep
 text contrast at AA over the scene. Append `?force3d=1` to force 3D on software GL (testing only).
 
-Measured with Lighthouse on a production build with a real GPU: desktop Performance 100; mobile
-Performance 83 on a cold run and 99 on a warm run; Accessibility and Best Practices 100.
+Trees are built in code (`components/treeGeometry.ts`): a trunk plus rings of drooping, jagged
+branches, with snow on upward-facing surfaces, swaying in a vertex shader. Phones get a lighter scene.
+A 3D on/off switch and an optional Web Audio wind sound are in the header.
+
+Measured with Lighthouse on a local production build with a real GPU: desktop Performance 100;
+mobile Performance 97 to 98; Accessibility, Best Practices and SEO 100.
 
 ## Editing the tips
 
@@ -83,8 +93,17 @@ Edit `data/rules.json`. Conditions are lists of clauses that must all match, for
 freezingPrecip fog storm isDay`. Tips must not name a diagnosis, because caregivers see the
 checklist wording.
 
-## TODO-VERIFY
+## Tip verification status
 
-Every tip in `data/rules.json` is `TODO-VERIFY`, and so are the `source` labels ("OncoLink" /
-"Care team"). None has been checked against those sources or reviewed by a clinician.
-Thresholds, wording and attributions must be reviewed before any real-world use.
+`data/rules.json` has 28 rules. Each has `verify: "SOURCE-CHECKED"` or `"TODO-VERIFY"`.
+
+**SOURCE-CHECKED (7)**, compared with the OncoLink page named in `sourceUrl`, with its review date:
+`neuro-cold`, `cold-caution`, `immune-care`, `immune-crowds`, `skin-cold`, `hair-cold`, `fatigue-snow`.
+`cold-caution` cites a page last reviewed in 2005. None is reviewed by a clinician.
+
+**TODO-VERIFY (21)**: `any-extreme-cold`, `any-storm`, `any-very-cold`, `any-cold`, `any-wind`,
+`any-snow-ice`, `cold-stay`, `cold-wind`, `neuro-stay`, `neuro-snow`, `neuro-ice`, `immune-cold`,
+`immune-wet`, `skin-wind`, `hair-wind`, `fatigue-ice`, `fatigue-cold`, `fatigue-fog`,
+`base-layers`, `base-tell`, `base-water`.
+
+Thresholds, wording and attributions must be reviewed by a clinician before any real-world use.

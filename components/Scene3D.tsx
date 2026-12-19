@@ -241,7 +241,7 @@ export default function Scene3D({ params, onFail }: { params: SceneParams; onFai
       scene.add(rim);
 
       // ---- terrain: dense grid near the camera, coarse far away ----
-      const half = small ? 64 : 90;
+      const half = small ? 48 : 90;
       const side = half * 2 + 1;
       const axis = (i: number) => Math.sign(i - half) * 150 * Math.pow(Math.abs(i - half) / half, 2.1);
       const posArr = new Float32Array(side * side * 3);
@@ -281,7 +281,7 @@ export default function Scene3D({ params, onFail }: { params: SceneParams; onFai
       if (cancelled) return abort();
 
       // ---- pines (snow-laden), instanced ----
-      const treeMax = small ? 90 : 200;
+      const treeMax = small ? 45 : 200;
       const spots: { x: number; z: number; s: number; r: number }[] = [];
       for (let tries = 0; tries < 2500 && spots.length < treeMax; tries++) {
         const x = (Math.random() - 0.5) * 190, z = (Math.random() - 0.5) * 190, rr = Math.hypot(x, z + 10);
@@ -316,12 +316,12 @@ export default function Scene3D({ params, onFail }: { params: SceneParams; onFai
         { height: 4.6, radius: 2.1, whorls: 11, perWhorl: 9, droop: 0.38, snow: 0.6, seed: 23 }, // broad fir
         { height: 5.4, radius: 1.45, whorls: 13, perWhorl: 7, droop: 0.62, snow: 0.42, seed: 37 }, // sparse, heavy drooping
       ];
-      const geos = shapes.map((sh) => buildConifer(sh));
+      const geos = shapes.map((sh) => buildConifer(small ? { ...sh, whorls: sh.whorls - 3, perWhorl: sh.perWhorl - 2 } : sh));
       const groups: typeof spots[] = [[], [], []];
       spots.forEach((sp, i) => groups[i % 3].push(sp));
       // small saplings between the big trees, reusing the same geometry
       const sap: typeof spots = [];
-      for (let tries = 0; tries < 400 && sap.length < (small ? 30 : 70); tries++) {
+      for (let tries = 0; tries < 400 && sap.length < (small ? 15 : 70); tries++) {
         const x = (Math.random() - 0.5) * 110, z = (Math.random() - 0.5) * 110 - 10;
         if (Math.hypot(x, z + 10) < 10 || (Math.abs(x) < 6 && z > -25)) continue;
         sap.push({ x, z, s: 0.22 + Math.random() * 0.22, r: Math.random() * 6 });
@@ -398,7 +398,7 @@ export default function Scene3D({ params, onFail }: { params: SceneParams; onFai
 
       // ---- falling snow (GPU) ----
       const BOX = new Vector3(64, 30, 64);
-      const maxFlakes = small ? 7000 : 16000;
+      const maxFlakes = small ? 4500 : 16000;
       const fpos = new Float32Array(maxFlakes * 3), frand = new Float32Array(maxFlakes * 4);
       for (let i = 0; i < maxFlakes; i++) {
         fpos.set([Math.random(), Math.random(), Math.random()], i * 3);
