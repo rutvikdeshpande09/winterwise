@@ -1,0 +1,118 @@
+import rulesJson from "@/data/rules.json";
+import type { SideEffectId } from "./profile";
+import { describeCode, isFreezingPrecip } from "./weather";
+
+export type Status = "GO" | "CAUTION" | "STAY IN";
+export type Severity = "info" | "caution" | "stay";
+
+type Metric = "feelsC" | "tempC" | "windKmh" | "precipMm" | "snow" | "freezingPrecip" | "fog" | "storm" | "isDay";
+interface Clause { metric: Metric; op: "<=" | ">=" | "<" | ">" | "is"; value: number | boolean }
+
+export interface Rule {
+  id: string;
+  sideEffect: SideEffectId | "any";
+  condition: Clause[];
+  severity: Severity;
+  tip: string;
+  source: "OncoLink" | "Care team";
+  verify: "TODO-VERIFY";
+}
+
+export const RULES = rulesJson as Rule[];
+
+/** The weather facts the rules need. Works for current weather and any hourly point. */
+export interface Conditions {
+  tempC: number;
+  feelsC: number;
+  windKmh: number;
+  precipMm: number;
+  code: number;
+  isDay?: boolean;
+}
+
+function metricValue(c: Conditions, m: Metric): number | boolean {
+  const d = describeCode(c.code);
+  switch (m) {
+    case "snow": return d.snow;
+    case "fog": return d.fog;
+    case "storm": return d.storm;
+    case "freezingPrecip": return isFreezingPrecip(c.code);
+    case "isDay": return c.isDay ?? true;
+    default: return c[m];
+  }
+}
+
+function clauseMatches(c: Conditions, cl: Clause): boolean {
+  const v = metricValue(c, cl.metric);
+  if (cl.op === "is") return v === cl.value;
+  const a = Number(v), b = Number(cl.value);
+  switch (cl.op) {
+    case "<=": return a <= b;
+    case ">=": return a >= b;
+    case "<": return a < b;
+    default: return a > b;
+  }
+}
+
+export interface Tip { id: string; text: string; severity: Severity; source: Rule["source"] }
+export interface Evaluation { status: Status; tips: Tip[]; reason: string }
+
+const RANK: Record<Severity, number> = { stay: 0, caution: 1, info: 2 };
+const MAX_TIPS = 5;
+const MIN_TIPS = 3;
+
+const FALLBACK_TIPS: Tip[] = [
+  { id: "fallback-plan", text: "Plan your trip, and check the weather again before you leave.", severity: "info", source: "Care team" },
+  { id: "fallback-care", text: "If anything feels wrong, stop and contact your care team.", severity: "info", source: "Care team" },
+  { id: "fallback-warm", text: "Dress warmly and bring a warm drink.", severity: "info", source: "Care team" },
+];
+
+export function evaluate(sideEffects: SideEffectId[], c: Conditions): Evaluation {
+  const active = new Set<string>(["any", ...sideEffects]);
+  const hits = RULES.filter((r) => active.has(r.sideEffect) && r.condition.every((cl) => clauseMatches(c, cl)));
+
+  const status: Status = hits.some((r) => r.severity === "stay")
+    ? "STAY IN"
+    : hits.some((r) => r.severity === "caution")
+      ? "CAUTION"
+      : "GO";
+
+  // Most serious first; personalised (non-"any") rules before general ones at equal severity.
+  const sorted = [...hits].sort(
+    (a, b) => RANK[a.severity] - RANK[b.severity] || Number(a.sideEffect === "any") - Number(b.sideEffect === "any"),
+  );
+  const tips: Tip[] = sorted
+    .slice(0, MAX_TIPS)
+    .map((r) => ({ id: r.id, text: r.tip, severity: r.severity, source: r.source }));
+  for (const f of FALLBACK_TIPS) if (tips.length < MIN_TIPS) tips.push(f);
+
+  const reason =
+    status === "GO" ? "Conditions look gentle for you right now."
+    : status === "CAUTION" ? "Take it slowly and follow the steps below."
+    : "Today's weather is a lot for you. Staying in is the safest choice.";
+  return { status, tips, reason };
+}
+
+/** Rank a candidate hour: lower is better. */
+function discomfort(c: Conditions, status: Status): number {
+  const s = status === "GO" ? 0 : status === "CAUTION" ? 1000 : 2000;
+  return s + Math.max(0, 15 - c.feelsC) * 3 + c.windKmh + c.precipMm * 20;
+}
+
+export interface BestHour { time: string; hour: number; status: Status; feelsC: number }
+
+/** Best hour to go out between 8am and 6pm, from now on. Null if none remain. */
+export function bestHour(
+  sideEffects: SideEffectId[],
+  hours: { time: string; hour: number; tempC: number; feelsC: number; windKmh: number; precipMm: number; code: number }[],
+): BestHour | null {
+  let best: { h: (typeof hours)[number]; score: number; status: Status } | null = null;
+  const day = hours[0]?.time.slice(0, 10);
+  for (const h of hours) {
+    if (h.time.slice(0, 10) !== day || h.hour < 8 || h.hour > 17) continue;
+    const { status } = evaluate(sideEffects, { ...h, isDay: true });
+    const score = discomfort(h, status);
+    if (!best || score < best.score) best = { h, score, status };
+  }
+  return best ? { time: best.h.time, hour: best.h.hour, status: best.status, feelsC: best.h.feelsC } : null;
+}

@@ -1,0 +1,407 @@
+[
+  {
+    "id": "any-extreme-cold",
+    "sideEffect": "any",
+    "condition": [
+      {
+        "metric": "feelsC",
+        "op": "<=",
+        "value": -20
+      }
+    ],
+    "severity": "stay",
+    "tip": "It is dangerously cold out. Stay indoors today if you can, and ask someone else to run errands.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "any-storm",
+    "sideEffect": "any",
+    "condition": [
+      {
+        "metric": "storm",
+        "op": "is",
+        "value": true
+      }
+    ],
+    "severity": "stay",
+    "tip": "Thunderstorms are around. Stay inside until they pass.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "any-very-cold",
+    "sideEffect": "any",
+    "condition": [
+      {
+        "metric": "feelsC",
+        "op": "<=",
+        "value": -10
+      }
+    ],
+    "severity": "caution",
+    "tip": "Keep time outside short. Cover your nose, mouth, ears and hands.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "any-cold",
+    "sideEffect": "any",
+    "condition": [
+      {
+        "metric": "feelsC",
+        "op": "<=",
+        "value": 0
+      }
+    ],
+    "severity": "info",
+    "tip": "Dress in warm layers and keep a spare pair of dry gloves or socks nearby.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "any-wind",
+    "sideEffect": "any",
+    "condition": [
+      {
+        "metric": "windKmh",
+        "op": ">=",
+        "value": 40
+      }
+    ],
+    "severity": "caution",
+    "tip": "It is very windy. Wind makes cold feel sharper and can be unsteady to walk in, so keep trips short.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "any-snow-ice",
+    "sideEffect": "any",
+    "condition": [
+      {
+        "metric": "freezingPrecip",
+        "op": "is",
+        "value": true
+      }
+    ],
+    "severity": "caution",
+    "tip": "Freezing rain means icy ground. Wait for the ice to clear or use a safe, treated path.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "cold-stay",
+    "sideEffect": "cold",
+    "condition": [
+      {
+        "metric": "feelsC",
+        "op": "<=",
+        "value": -12
+      }
+    ],
+    "severity": "stay",
+    "tip": "Very cold air can be painful. Staying in is the gentlest choice today.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "cold-caution",
+    "sideEffect": "cold",
+    "condition": [
+      {
+        "metric": "feelsC",
+        "op": "<=",
+        "value": 2
+      }
+    ],
+    "severity": "caution",
+    "tip": "Warm up the car or room before heading out, and avoid touching very cold surfaces or drinks with bare hands.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "cold-wind",
+    "sideEffect": "cold",
+    "condition": [
+      {
+        "metric": "windKmh",
+        "op": ">=",
+        "value": 25
+      }
+    ],
+    "severity": "caution",
+    "tip": "Wear a scarf or face covering to soften cold wind on your face and throat.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "neuro-stay",
+    "sideEffect": "neuropathy",
+    "condition": [
+      {
+        "metric": "feelsC",
+        "op": "<=",
+        "value": -12
+      }
+    ],
+    "severity": "stay",
+    "tip": "Numb hands and feet can lose heat without you noticing. It is safest to stay in today.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "neuro-cold",
+    "sideEffect": "neuropathy",
+    "condition": [
+      {
+        "metric": "feelsC",
+        "op": "<=",
+        "value": 2
+      }
+    ],
+    "severity": "caution",
+    "tip": "Wear insulated gloves and warm, roomy socks and boots. Check your hands and feet for color changes when you come in.",
+    "source": "OncoLink",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "neuro-snow",
+    "sideEffect": "neuropathy",
+    "condition": [
+      {
+        "metric": "snow",
+        "op": "is",
+        "value": true
+      }
+    ],
+    "severity": "caution",
+    "tip": "Wet or snowy ground is easy to slip on. Wear shoes with good grip and take small steps.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "neuro-ice",
+    "sideEffect": "neuropathy",
+    "condition": [
+      {
+        "metric": "freezingPrecip",
+        "op": "is",
+        "value": true
+      }
+    ],
+    "severity": "stay",
+    "tip": "Ice is a high fall risk when feeling is reduced. Please stay in until it clears.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "immune-cold",
+    "sideEffect": "immune",
+    "condition": [
+      {
+        "metric": "feelsC",
+        "op": "<=",
+        "value": -5
+      }
+    ],
+    "severity": "caution",
+    "tip": "Keep outings short and avoid crowded indoor places. Wash your hands when you get home.",
+    "source": "OncoLink",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "immune-wet",
+    "sideEffect": "immune",
+    "condition": [
+      {
+        "metric": "precipMm",
+        "op": ">=",
+        "value": 0.5
+      }
+    ],
+    "severity": "info",
+    "tip": "Try not to get wet or chilled. Change into dry clothes as soon as you are back inside.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "immune-care",
+    "sideEffect": "immune",
+    "condition": [
+      {
+        "metric": "feelsC",
+        "op": "<=",
+        "value": 5
+      }
+    ],
+    "severity": "info",
+    "tip": "Keep your care team's number handy in case you feel unwell after being out.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "skin-cold",
+    "sideEffect": "skin",
+    "condition": [
+      {
+        "metric": "feelsC",
+        "op": "<=",
+        "value": 0
+      }
+    ],
+    "severity": "caution",
+    "tip": "Moisturize before you go out and cover exposed skin. Use lip balm.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "skin-wind",
+    "sideEffect": "skin",
+    "condition": [
+      {
+        "metric": "windKmh",
+        "op": ">=",
+        "value": 25
+      }
+    ],
+    "severity": "caution",
+    "tip": "Wind dries and chaps skin quickly. Cover your face and hands.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "hair-cold",
+    "sideEffect": "hairloss",
+    "condition": [
+      {
+        "metric": "feelsC",
+        "op": "<=",
+        "value": 5
+      }
+    ],
+    "severity": "caution",
+    "tip": "Wear a warm hat or head covering to keep your head comfortable.",
+    "source": "OncoLink",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "hair-wind",
+    "sideEffect": "hairloss",
+    "condition": [
+      {
+        "metric": "windKmh",
+        "op": ">=",
+        "value": 25
+      }
+    ],
+    "severity": "info",
+    "tip": "Choose a snug hat or scarf that will not blow off.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "fatigue-snow",
+    "sideEffect": "fatigue",
+    "condition": [
+      {
+        "metric": "snow",
+        "op": "is",
+        "value": true
+      }
+    ],
+    "severity": "caution",
+    "tip": "Snow and slush take extra energy. Allow extra time, rest as needed, and go with someone if you can.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "fatigue-ice",
+    "sideEffect": "fatigue",
+    "condition": [
+      {
+        "metric": "freezingPrecip",
+        "op": "is",
+        "value": true
+      }
+    ],
+    "severity": "stay",
+    "tip": "Icy ground and dizziness are a risky mix. Please stay in until it clears.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "fatigue-cold",
+    "sideEffect": "fatigue",
+    "condition": [
+      {
+        "metric": "feelsC",
+        "op": "<=",
+        "value": -5
+      }
+    ],
+    "severity": "caution",
+    "tip": "Cold makes tiredness worse. Keep trips short and sit down to rest if you feel lightheaded.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "fatigue-fog",
+    "sideEffect": "fatigue",
+    "condition": [
+      {
+        "metric": "fog",
+        "op": "is",
+        "value": true
+      }
+    ],
+    "severity": "info",
+    "tip": "Fog can make it hard to see steps and curbs. Take your time.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "base-layers",
+    "sideEffect": "any",
+    "condition": [
+      {
+        "metric": "feelsC",
+        "op": "<=",
+        "value": 10
+      }
+    ],
+    "severity": "info",
+    "tip": "Layer up: a warm inner layer, an insulating layer, and a wind-proof outer layer.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "base-tell",
+    "sideEffect": "any",
+    "condition": [
+      {
+        "metric": "feelsC",
+        "op": "<=",
+        "value": 5
+      }
+    ],
+    "severity": "info",
+    "tip": "Tell someone where you are going and when you expect to be back.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  },
+  {
+    "id": "base-water",
+    "sideEffect": "any",
+    "condition": [
+      {
+        "metric": "feelsC",
+        "op": "<=",
+        "value": 15
+      }
+    ],
+    "severity": "info",
+    "tip": "Bring a warm drink and keep your phone charged.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY"
+  }
+]
