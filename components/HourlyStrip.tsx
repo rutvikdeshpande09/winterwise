@@ -22,7 +22,7 @@ export default function HourlyStrip({
               }`}
             >
               <span className="block text-base text-frost-300">{hourName(h.time, i, todayKey)}</span>
-              <span className="block text-2xl font-semibold">{fmtTemp(h.feelsC, u, true)}°</span>
+              <span className="block text-2xl font-semibold">{fmtTemp(h.feelsC, u, true)}</span>
               <span className="block text-sm text-frost-300">{describeCode(h.code).label}</span>
               <span className="block text-sm text-frost-300">{fmtWind(h.windKmh, u)}</span>
             </button>

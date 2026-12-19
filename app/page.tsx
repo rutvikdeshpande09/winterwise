@@ -17,6 +17,8 @@ import WhyPanel from "@/components/WhyPanel";
 import { EMPTY_PROFILE, type Profile, type SideEffectId } from "@/lib/profile";
 import type { Place } from "@/lib/location";
 import { bestHour, evaluate, explain, weekOutlook, type Conditions } from "@/lib/rules";
+import DayParts from "@/components/DayParts";
+import Landing from "@/components/Landing";
 import AmbientSound from "@/components/AmbientSound";
 import Timeline from "@/components/Timeline";
 import WeekAhead from "@/components/WeekAhead";
@@ -127,8 +129,11 @@ export default function Home() {
         </header>
 
         {!profile.onboarded ? (
-          <div className="grid min-h-[70svh] items-end lg:items-center lg:justify-start">
-            <Onboarding initial={profile.sideEffects} onDone={save} />
+          <div className="grid gap-16">
+            <Landing />
+            <div id="start" className="scroll-mt-8">
+              <Onboarding initial={profile.sideEffects} onDone={save} />
+            </div>
           </div>
         ) : !place ? (
           <div className="grid min-h-[70svh] items-end lg:items-center lg:justify-start">
@@ -183,6 +188,7 @@ export default function Home() {
                   <Tilt><Checklist tips={plan.evaluation.tips} dayKey={todayKey} /></Tilt>
                 </div>
                 <Timeline hours={weather.hourly} sideEffects={profile.sideEffects} selected={idx} onSelect={setHourIdx} todayKey={todayKey} />
+                <DayParts hours={weather.hourly} sideEffects={profile.sideEffects} />
                 <WeekAhead days={plan.week} />
                 <HourlyStrip hours={weather.hourly} selected={idx} onSelect={setHourIdx} todayKey={todayKey} />
                 <div className="grid gap-6 sm:grid-cols-2">
