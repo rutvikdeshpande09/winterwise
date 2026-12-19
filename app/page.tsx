@@ -1,15 +1,32 @@
 "use client";
+import HourlyStrip from "@/components/HourlyStrip";
 import LocationPicker from "@/components/LocationPicker";
 import Onboarding from "@/components/Onboarding";
 import Snow from "@/components/Snow";
+import WeatherCard from "@/components/WeatherCard";
 import { EMPTY_PROFILE, type Profile, type SideEffectId } from "@/lib/profile";
 import type { Place } from "@/lib/location";
 import { useLocalStorage } from "@/lib/storage";
+import { fetchWeather, type Weather } from "@/lib/weather";
+import { useEffect, useState } from "react";
 
 export default function Home() {
   const [profile, setProfile] = useLocalStorage<Profile>("winterwise.profile", EMPTY_PROFILE);
 
   const [place, setPlace] = useLocalStorage<Place | null>("winterwise.place", null);
+
+  const [weather, setWeather] = useState<Weather | null>(null);
+  const [wxError, setWxError] = useState(false);
+  const [reload, setReload] = useState(0);
+
+  useEffect(() => {
+    if (!place) return;
+    const ctl = new AbortController();
+    fetchWeather(place, ctl.signal)
+      .then((w) => { setWeather(w); setWxError(false); })
+      .catch((e) => { if ((e as Error).name !== "AbortError") setWxError(true); });
+    return () => ctl.abort();
+  }, [place, reload]);
 
   const save = (sideEffects: SideEffectId[]) => setProfile({ sideEffects, onboarded: true });
 
@@ -25,7 +42,25 @@ export default function Home() {
         ) : !place ? (
           <LocationPicker onPick={setPlace} />
         ) : (
-          <p>{place.name}</p>
+          <div className="grid min-w-0 grid-cols-1 gap-6">
+            <div className="flex items-center justify-between gap-4">
+              <p className="text-frost-200">{place.name}</p>
+              <button className="btn btn-ghost" onClick={() => { setPlace(null); setWeather(null); }}>Change place</button>
+            </div>
+            {wxError && (
+              <div role="alert" className="glass p-6">
+                <p>We could not load the weather. Check your connection.</p>
+                <button className="btn mt-4" onClick={() => setReload((n) => n + 1)}>Try again</button>
+              </div>
+            )}
+            {!weather && !wxError && <p role="status">Checking the sky…</p>}
+            {weather && (
+              <>
+                <WeatherCard weather={weather} placeName={place.name} />
+                <HourlyStrip hours={weather.hourly} />
+              </>
+            )}
+          </div>
         )}
       </main>
     </>
