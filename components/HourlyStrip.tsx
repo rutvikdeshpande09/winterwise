@@ -1,21 +1,28 @@
 import { describeCode, type HourPoint } from "@/lib/weather";
+import { hourName } from "@/lib/time";
 
-function hourLabel(h: number) {
-  const suffix = h < 12 ? "am" : "pm";
-  return `${h % 12 === 0 ? 12 : h % 12}${suffix}`;
-}
-
-export default function HourlyStrip({ hours }: { hours: HourPoint[] }) {
+export default function HourlyStrip({
+  hours, selected, onSelect, todayKey,
+}: { hours: HourPoint[]; selected: number; onSelect: (i: number) => void; todayKey: string }) {
   return (
     <section aria-labelledby="hr" className="glass min-w-0 p-6 sm:p-8">
-      <h2 id="hr" className="text-xl font-semibold text-frost-200">Next 24 hours</h2>
-      <ol className="-mx-2 mt-4 flex gap-3 overflow-x-auto px-2 pb-3" tabIndex={0} aria-label="Hourly forecast, scrollable">
-        {hours.map((h) => (
-          <li key={h.time} className="min-w-[6.5rem] shrink-0 rounded-2xl border border-white/15 bg-white/5 p-3 text-center">
-            <p className="text-base text-frost-300">{hourLabel(h.hour)}</p>
-            <p className="text-2xl font-semibold">{Math.round(h.feelsC)}°</p>
-            <p className="text-sm text-frost-300">{describeCode(h.code).label}</p>
-            <p className="text-sm text-frost-300">{Math.round(h.windKmh)} km/h</p>
+      <h2 id="hr" className="text-xl font-semibold text-frost-200">Next 24 hours (tap an hour)</h2>
+      <ol className="-mx-2 mt-4 flex gap-3 overflow-x-auto px-2 pb-3" aria-label="Hourly forecast, scrollable">
+        {hours.map((h, i) => (
+          <li key={h.time} className="shrink-0">
+            <button
+              type="button"
+              onClick={() => onSelect(i)}
+              aria-pressed={i === selected}
+              className={`min-w-[6.5rem] rounded-2xl border p-3 text-center transition-colors duration-500 ${
+                i === selected ? "border-ice bg-white/15" : "border-white/15 bg-white/5 hover:bg-white/10"
+              }`}
+            >
+              <span className="block text-base text-frost-300">{hourName(h.time, i, todayKey)}</span>
+              <span className="block text-2xl font-semibold">{Math.round(h.feelsC)}°</span>
+              <span className="block text-sm text-frost-300">{describeCode(h.code).label}</span>
+              <span className="block text-sm text-frost-300">{Math.round(h.windKmh)} km/h</span>
+            </button>
           </li>
         ))}
       </ol>

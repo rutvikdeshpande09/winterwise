@@ -9,6 +9,7 @@ export interface HourPoint {
   precipMm: number;
   precipProb: number;
   code: number;
+  isDay: boolean;
 }
 
 export interface Weather {
@@ -27,7 +28,7 @@ export async function fetchWeather(p: Pick<Place, "latitude" | "longitude">, sig
     latitude: String(p.latitude),
     longitude: String(p.longitude),
     current: "temperature_2m,apparent_temperature,wind_speed_10m,precipitation,weather_code,is_day",
-    hourly: "temperature_2m,apparent_temperature,wind_speed_10m,precipitation,precipitation_probability,weather_code",
+    hourly: "temperature_2m,apparent_temperature,wind_speed_10m,precipitation,precipitation_probability,weather_code,is_day",
     wind_speed_unit: "kmh",
     timezone: "auto",
     forecast_days: "3",
@@ -46,6 +47,7 @@ export async function fetchWeather(p: Pick<Place, "latitude" | "longitude">, sig
     precipMm: h.precipitation[i] ?? 0,
     precipProb: h.precipitation_probability[i] ?? 0,
     code: h.weather_code[i],
+    isDay: h.is_day?.[i] === 1,
   }));
   const localTime = (d.current.time as string).slice(0, 13) + ":00";
   const start = Math.max(0, all.findIndex((x) => x.time >= localTime));

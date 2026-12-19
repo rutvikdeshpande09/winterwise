@@ -1,5 +1,5 @@
 import rulesJson from "@/data/rules.json";
-import type { SideEffectId } from "./profile";
+import { SIDE_EFFECTS, type SideEffectId } from "./profile";
 import { describeCode, isFreezingPrecip } from "./weather";
 
 export type Status = "GO" | "CAUTION" | "STAY IN";
@@ -15,7 +15,12 @@ export interface Rule {
   severity: Severity;
   tip: string;
   source: "OncoLink" | "Care team";
-  verify: "TODO-VERIFY";
+  /** SOURCE-CHECKED: the wording was compared with the linked page. It is NOT clinician-reviewed. */
+  verify: "TODO-VERIFY" | "SOURCE-CHECKED";
+  sourceUrl?: string;
+  sourceTitle?: string;
+  sourceReviewed?: string;
+  note?: string;
 }
 
 export const RULES = rulesJson as Rule[];
@@ -54,7 +59,16 @@ function clauseMatches(c: Conditions, cl: Clause): boolean {
   }
 }
 
-export interface Tip { id: string; text: string; severity: Severity; source: Rule["source"] }
+export interface Tip {
+  id: string;
+  text: string;
+  severity: Severity;
+  source: Rule["source"];
+  verify: Rule["verify"];
+  sourceUrl?: string;
+  sourceTitle?: string;
+  sourceReviewed?: string;
+}
 export interface Evaluation { status: Status; tips: Tip[]; reason: string }
 
 const RANK: Record<Severity, number> = { stay: 0, caution: 1, info: 2 };
@@ -62,9 +76,9 @@ const MAX_TIPS = 5;
 const MIN_TIPS = 3;
 
 const FALLBACK_TIPS: Tip[] = [
-  { id: "fallback-plan", text: "Plan your trip, and check the weather again before you leave.", severity: "info", source: "Care team" },
-  { id: "fallback-care", text: "If anything feels wrong, stop and contact your care team.", severity: "info", source: "Care team" },
-  { id: "fallback-warm", text: "Dress warmly and bring a warm drink.", severity: "info", source: "Care team" },
+  { id: "fallback-plan", text: "Plan your trip, and check the weather again before you leave.", severity: "info", source: "Care team", verify: "TODO-VERIFY" },
+  { id: "fallback-care", text: "If anything feels wrong, stop and contact your care team.", severity: "info", source: "Care team", verify: "TODO-VERIFY" },
+  { id: "fallback-warm", text: "Dress warmly and bring a warm drink.", severity: "info", source: "Care team", verify: "TODO-VERIFY" },
 ];
 
 export function evaluate(sideEffects: SideEffectId[], c: Conditions): Evaluation {
@@ -83,7 +97,10 @@ export function evaluate(sideEffects: SideEffectId[], c: Conditions): Evaluation
   );
   const tips: Tip[] = sorted
     .slice(0, MAX_TIPS)
-    .map((r) => ({ id: r.id, text: r.tip, severity: r.severity, source: r.source }));
+    .map((r) => ({
+      id: r.id, text: r.tip, severity: r.severity, source: r.source, verify: r.verify,
+      sourceUrl: r.sourceUrl, sourceTitle: r.sourceTitle, sourceReviewed: r.sourceReviewed,
+    }));
   for (const f of FALLBACK_TIPS) if (tips.length < MIN_TIPS) tips.push(f);
 
   const reason =
@@ -115,4 +132,46 @@ export function bestHour(
     if (!best || score < best.score) best = { h, score, status };
   }
   return best ? { time: best.h.time, hour: best.h.hour, status: best.status, feelsC: best.h.feelsC } : null;
+}
+
+// ---- "Why this status?" -------------------------------------------------
+
+const METRIC_TEXT: Record<Metric, (op: Clause["op"], v: number | boolean) => string> = {
+  feelsC: (op, v) => `Feels-like temperature is ${v}°C ${op === "<=" || op === "<" ? "or colder" : "or warmer"}`,
+  tempC: (op, v) => `Air temperature is ${v}°C ${op === "<=" || op === "<" ? "or colder" : "or warmer"}`,
+  windKmh: (op, v) => `Wind is ${v} km/h ${op === ">=" || op === ">" ? "or stronger" : "or lighter"}`,
+  precipMm: (op, v) => `Precipitation is ${v} mm ${op === ">=" || op === ">" ? "or more" : "or less"}`,
+  snow: (_o, v) => (v ? "It is snowing" : "It is not snowing"),
+  freezingPrecip: (_o, v) => (v ? "Freezing rain or drizzle is falling" : "No freezing rain"),
+  fog: (_o, v) => (v ? "It is foggy" : "It is not foggy"),
+  storm: (_o, v) => (v ? "There is a thunderstorm" : "No thunderstorm"),
+  isDay: (_o, v) => (v ? "It is daytime" : "It is night"),
+};
+
+export function describeClause(cl: Clause): string {
+  return METRIC_TEXT[cl.metric](cl.op, cl.value);
+}
+
+export interface Reason {
+  id: string;
+  severity: Severity;
+  /** e.g. "Because you chose: Numbness or neuropathy" or "For everyone" */
+  who: string;
+  when: string[];
+  tip: string;
+}
+
+/** Which rules fired, in plain words. Used by the "Why this status?" panel. */
+export function explain(sideEffects: SideEffectId[], c: Conditions): Reason[] {
+  const active = new Set<string>(["any", ...sideEffects]);
+  const label = (id: string) => SIDE_EFFECTS.find((s) => s.id === id)?.label ?? id;
+  return RULES.filter((r) => active.has(r.sideEffect) && r.condition.every((cl) => clauseMatches(c, cl)))
+    .sort((a, b) => RANK[a.severity] - RANK[b.severity])
+    .map((r) => ({
+      id: r.id,
+      severity: r.severity,
+      who: r.sideEffect === "any" ? "For everyone" : `Because you chose: ${label(r.sideEffect)}`,
+      when: r.condition.map(describeClause),
+      tip: r.tip,
+    }));
 }

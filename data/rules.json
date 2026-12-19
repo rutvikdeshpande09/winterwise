@@ -12,7 +12,8 @@
     "severity": "stay",
     "tip": "It is dangerously cold out. Stay indoors today if you can, and ask someone else to run errands.",
     "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "verify": "TODO-VERIFY",
+    "note": "General safety wording, not yet checked against a source."
   },
   {
     "id": "any-storm",
@@ -27,7 +28,8 @@
     "severity": "stay",
     "tip": "Thunderstorms are around. Stay inside until they pass.",
     "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "verify": "TODO-VERIFY",
+    "note": "General safety wording, not yet checked against a source."
   },
   {
     "id": "any-very-cold",
@@ -42,7 +44,8 @@
     "severity": "caution",
     "tip": "Keep time outside short. Cover your nose, mouth, ears and hands.",
     "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "verify": "TODO-VERIFY",
+    "note": "General safety wording, not yet checked against a source."
   },
   {
     "id": "any-cold",
@@ -57,7 +60,8 @@
     "severity": "info",
     "tip": "Dress in warm layers and keep a spare pair of dry gloves or socks nearby.",
     "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "verify": "TODO-VERIFY",
+    "note": "General safety wording, not yet checked against a source."
   },
   {
     "id": "any-wind",
@@ -72,7 +76,8 @@
     "severity": "caution",
     "tip": "It is very windy. Wind makes cold feel sharper and can be unsteady to walk in, so keep trips short.",
     "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "verify": "TODO-VERIFY",
+    "note": "General safety wording, not yet checked against a source."
   },
   {
     "id": "any-snow-ice",
@@ -87,7 +92,8 @@
     "severity": "caution",
     "tip": "Freezing rain means icy ground. Wait for the ice to clear or use a safe, treated path.",
     "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "verify": "TODO-VERIFY",
+    "note": "General safety wording, not yet checked against a source."
   },
   {
     "id": "cold-stay",
@@ -102,7 +108,8 @@
     "severity": "stay",
     "tip": "Very cold air can be painful. Staying in is the gentlest choice today.",
     "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "verify": "TODO-VERIFY",
+    "note": "General safety wording, not yet checked against a source."
   },
   {
     "id": "cold-caution",
@@ -115,9 +122,13 @@
       }
     ],
     "severity": "caution",
-    "tip": "Warm up the car or room before heading out, and avoid touching very cold surfaces or drinks with bare hands.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "tip": "Cold surfaces can set off symptoms. Wear gloves when driving or reaching into the freezer, and protect yourself from cold exposure.",
+    "source": "OncoLink",
+    "verify": "SOURCE-CHECKED",
+    "note": "Oxaliplatin-specific and the page is old. It supports gloves and cold-surface triggers, not socks or room-temperature drinks.",
+    "sourceUrl": "https://www.oncolink.org/support/side-effects/neurological-side-effects/peripheral-neuropathy-nerve-damage/oxaliplatin-associated-neuropathy",
+    "sourceTitle": "Oxaliplatin-Associated Neuropathy",
+    "sourceReviewed": "Nov 28, 2005"
   },
   {
     "id": "cold-wind",
@@ -132,7 +143,8 @@
     "severity": "caution",
     "tip": "Wear a scarf or face covering to soften cold wind on your face and throat.",
     "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "verify": "TODO-VERIFY",
+    "note": "General safety wording, not yet checked against a source."
   },
   {
     "id": "neuro-stay",
@@ -147,7 +159,8 @@
     "severity": "stay",
     "tip": "Numb hands and feet can lose heat without you noticing. It is safest to stay in today.",
     "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "verify": "TODO-VERIFY",
+    "note": "General safety wording, not yet checked against a source."
   },
   {
     "id": "neuro-cold",
@@ -160,9 +173,13 @@
       }
     ],
     "severity": "caution",
-    "tip": "Wear insulated gloves and warm, roomy socks and boots. Check your hands and feet for color changes when you come in.",
+    "tip": "Wear gloves and warm socks. Check your feet and shoes at the start and end of the day for redness, blisters or sores you may not feel.",
     "source": "OncoLink",
-    "verify": "TODO-VERIFY"
+    "verify": "SOURCE-CHECKED",
+    "note": "Quoted: 'Wear gloves and warm socks, especially in winter' and the daily foot and shoe check.",
+    "sourceUrl": "https://www.oncolink.org/support/side-effects/neurological-side-effects/peripheral-neuropathy-nerve-damage/peripheral-neuropathy-nerve-damage",
+    "sourceTitle": "Peripheral Neuropathy (Nerve Damage)",
+    "sourceReviewed": "Feb 13, 2026"
   },
   {
     "id": "neuro-snow",
@@ -175,9 +192,10 @@
       }
     ],
     "severity": "caution",
-    "tip": "Wet or snowy ground is easy to slip on. Wear shoes with good grip and take small steps.",
+    "tip": "Wear shoes outdoors and take small, careful steps on wet or snowy ground.",
     "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "verify": "TODO-VERIFY",
+    "note": "Partly supported ('Always wear shoes'), the snow link is ours."
   },
   {
     "id": "neuro-ice",
@@ -192,7 +210,8 @@
     "severity": "stay",
     "tip": "Ice is a high fall risk when feeling is reduced. Please stay in until it clears.",
     "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "verify": "TODO-VERIFY",
+    "note": "Our heuristic."
   },
   {
     "id": "immune-cold",
@@ -205,9 +224,10 @@
       }
     ],
     "severity": "caution",
-    "tip": "Keep outings short and avoid crowded indoor places. Wash your hands when you get home.",
-    "source": "OncoLink",
-    "verify": "TODO-VERIFY"
+    "tip": "Keep your outing short today.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY",
+    "note": "Our own cold-day heuristic."
   },
   {
     "id": "immune-wet",
@@ -222,7 +242,8 @@
     "severity": "info",
     "tip": "Try not to get wet or chilled. Change into dry clothes as soon as you are back inside.",
     "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "verify": "TODO-VERIFY",
+    "note": "Our heuristic."
   },
   {
     "id": "immune-care",
@@ -231,13 +252,17 @@
       {
         "metric": "feelsC",
         "op": "<=",
-        "value": 5
+        "value": 15
       }
     ],
     "severity": "info",
-    "tip": "Keep your care team's number handy in case you feel unwell after being out.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "tip": "If your temperature is 100.4°F (38.0°C) or higher, call your care team right away.",
+    "source": "OncoLink",
+    "verify": "SOURCE-CHECKED",
+    "note": "Quoted threshold. The condition (cold day) is our own trigger; the advice applies any day.",
+    "sourceUrl": "https://www.oncolink.org/cancer-treatment/hospital-helpers/oncologic-emergencies/neutropenic-fever",
+    "sourceTitle": "Neutropenic Fever",
+    "sourceReviewed": "Jul 24, 2026"
   },
   {
     "id": "skin-cold",
@@ -250,9 +275,13 @@
       }
     ],
     "severity": "caution",
-    "tip": "Moisturize before you go out and cover exposed skin. Use lip balm.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "tip": "Moisturize with a cream or emollient, and protect your skin from the cold.",
+    "source": "OncoLink",
+    "verify": "SOURCE-CHECKED",
+    "note": "Quoted: 'Protect your skin from extreme cold or heat' and the emollient advice.",
+    "sourceUrl": "https://www.oncolink.org/support/side-effects/skin-hair-nail-side-effects/nail-and-skin-care",
+    "sourceTitle": "Nail and Skin Care",
+    "sourceReviewed": "Feb 10, 2026"
   },
   {
     "id": "skin-wind",
@@ -265,9 +294,10 @@
       }
     ],
     "severity": "caution",
-    "tip": "Wind dries and chaps skin quickly. Cover your face and hands.",
+    "tip": "Cover your face and hands in the wind, and moisturize when you come in.",
     "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "verify": "TODO-VERIFY",
+    "note": "'Wind dries skin' and lip balm were NOT found on the OncoLink page; removed."
   },
   {
     "id": "hair-cold",
@@ -280,9 +310,13 @@
       }
     ],
     "severity": "caution",
-    "tip": "Wear a warm hat or head covering to keep your head comfortable.",
+    "tip": "Hair helps keep you warm, so wear a hat or head covering in cold weather.",
     "source": "OncoLink",
-    "verify": "TODO-VERIFY"
+    "verify": "SOURCE-CHECKED",
+    "note": "From the hair-loss section of the 5-FU page.",
+    "sourceUrl": "https://www.oncolink.org/cancer-treatment/oncolink-rx/fluorouracil-adrucil-R-5-fu",
+    "sourceTitle": "Fluorouracil (5-FU)",
+    "sourceReviewed": "Apr 13, 2026"
   },
   {
     "id": "hair-wind",
@@ -297,7 +331,8 @@
     "severity": "info",
     "tip": "Choose a snug hat or scarf that will not blow off.",
     "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "verify": "TODO-VERIFY",
+    "note": "General safety wording, not yet checked against a source."
   },
   {
     "id": "fatigue-snow",
@@ -310,9 +345,13 @@
       }
     ],
     "severity": "caution",
-    "tip": "Snow and slush take extra energy. Allow extra time, rest as needed, and go with someone if you can.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "tip": "Save your energy for what matters most today, allow extra time, and ask someone for help or to go with you.",
+    "source": "OncoLink",
+    "verify": "SOURCE-CHECKED",
+    "note": "Quoted: 'Save up energy for when you need or want it most' and 'Ask for help'.",
+    "sourceUrl": "https://www.oncolink.org/support/side-effects/other-side-effects/fatigue-and-cancer/managing-fatigue",
+    "sourceTitle": "Managing Fatigue",
+    "sourceReviewed": "Mar 17, 2026"
   },
   {
     "id": "fatigue-ice",
@@ -327,7 +366,8 @@
     "severity": "stay",
     "tip": "Icy ground and dizziness are a risky mix. Please stay in until it clears.",
     "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "verify": "TODO-VERIFY",
+    "note": "General safety wording, not yet checked against a source."
   },
   {
     "id": "fatigue-cold",
@@ -340,9 +380,10 @@
       }
     ],
     "severity": "caution",
-    "tip": "Cold makes tiredness worse. Keep trips short and sit down to rest if you feel lightheaded.",
+    "tip": "If you feel dizzy or lightheaded, stop and sit down, and tell your care team.",
     "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "verify": "TODO-VERIFY",
+    "note": "Not confirmed on the Managing Fatigue page."
   },
   {
     "id": "fatigue-fog",
@@ -357,7 +398,8 @@
     "severity": "info",
     "tip": "Fog can make it hard to see steps and curbs. Take your time.",
     "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "verify": "TODO-VERIFY",
+    "note": "General safety wording, not yet checked against a source."
   },
   {
     "id": "base-layers",
@@ -372,7 +414,8 @@
     "severity": "info",
     "tip": "Layer up: a warm inner layer, an insulating layer, and a wind-proof outer layer.",
     "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "verify": "TODO-VERIFY",
+    "note": "General safety wording, not yet checked against a source."
   },
   {
     "id": "base-tell",
@@ -387,7 +430,8 @@
     "severity": "info",
     "tip": "Tell someone where you are going and when you expect to be back.",
     "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "verify": "TODO-VERIFY",
+    "note": "General safety wording, not yet checked against a source."
   },
   {
     "id": "base-water",
@@ -402,6 +446,26 @@
     "severity": "info",
     "tip": "Bring a warm drink and keep your phone charged.",
     "source": "Care team",
-    "verify": "TODO-VERIFY"
+    "verify": "TODO-VERIFY",
+    "note": "General safety wording, not yet checked against a source."
+  },
+  {
+    "id": "immune-crowds",
+    "sideEffect": "immune",
+    "condition": [
+      {
+        "metric": "feelsC",
+        "op": "<=",
+        "value": 15
+      }
+    ],
+    "severity": "info",
+    "tip": "Avoid large crowds, and if you must go out, go at off-peak hours. Wash your hands well when you get home.",
+    "source": "OncoLink",
+    "sourceUrl": "https://www.oncolink.org/support/side-effects/low-blood-counts/neutropenia",
+    "sourceTitle": "Low White Blood Cell Count (Neutropenia)",
+    "sourceReviewed": "Feb 9, 2026",
+    "verify": "SOURCE-CHECKED",
+    "note": "Quoted crowd and hand-washing advice."
   }
 ]
