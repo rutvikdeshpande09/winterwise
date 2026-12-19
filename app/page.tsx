@@ -1,10 +1,12 @@
 "use client";
 import BestHour from "@/components/BestHour";
 import Checklist from "@/components/Checklist";
+import Footer from "@/components/Footer";
 import HourlyStrip from "@/components/HourlyStrip";
 import LocationPicker from "@/components/LocationPicker";
 import Onboarding from "@/components/Onboarding";
 import Snow from "@/components/Snow";
+import ShareButton from "@/components/ShareButton";
 import StatusBadge from "@/components/StatusBadge";
 import WeatherCard from "@/components/WeatherCard";
 import { EMPTY_PROFILE, type Profile, type SideEffectId } from "@/lib/profile";
@@ -77,10 +79,18 @@ export default function Home() {
                   <Checklist tips={plan.evaluation.tips} dayKey={weather.localTime.slice(0, 10)} />
                 </div>
                 <HourlyStrip hours={weather.hourly} />
+                <ShareButton
+                  payload={{
+                    s: plan.evaluation.status,
+                    c: plan.evaluation.tips.map((t) => t.text),
+                    t: weather.localTime,
+                  }}
+                />
               </>
             )}
           </div>
         )}
+        <Footer />
       </main>
     </>
   );
