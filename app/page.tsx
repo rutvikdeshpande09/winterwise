@@ -1,14 +1,18 @@
 "use client";
+import BestHour from "@/components/BestHour";
+import Checklist from "@/components/Checklist";
 import HourlyStrip from "@/components/HourlyStrip";
 import LocationPicker from "@/components/LocationPicker";
 import Onboarding from "@/components/Onboarding";
 import Snow from "@/components/Snow";
+import StatusBadge from "@/components/StatusBadge";
 import WeatherCard from "@/components/WeatherCard";
 import { EMPTY_PROFILE, type Profile, type SideEffectId } from "@/lib/profile";
 import type { Place } from "@/lib/location";
 import { useLocalStorage } from "@/lib/storage";
 import { fetchWeather, type Weather } from "@/lib/weather";
-import { useEffect, useState } from "react";
+import { bestHour, evaluate } from "@/lib/rules";
+import { useEffect, useMemo, useState } from "react";
 
 export default function Home() {
   const [profile, setProfile] = useLocalStorage<Profile>("winterwise.profile", EMPTY_PROFILE);
@@ -27,6 +31,14 @@ export default function Home() {
       .catch((e) => { if ((e as Error).name !== "AbortError") setWxError(true); });
     return () => ctl.abort();
   }, [place, reload]);
+
+  const plan = useMemo(() => {
+    if (!weather) return null;
+    return {
+      evaluation: evaluate(profile.sideEffects, weather),
+      best: bestHour(profile.sideEffects, weather.hourly),
+    };
+  }, [weather, profile.sideEffects]);
 
   const save = (sideEffects: SideEffectId[]) => setProfile({ sideEffects, onboarded: true });
 
@@ -54,9 +66,16 @@ export default function Home() {
               </div>
             )}
             {!weather && !wxError && <p role="status">Checking the sky…</p>}
-            {weather && (
+            {weather && plan && (
               <>
-                <WeatherCard weather={weather} placeName={place.name} />
+                <StatusBadge status={plan.evaluation.status} reason={plan.evaluation.reason} />
+                <div className="grid min-w-0 grid-cols-1 items-start gap-6 lg:grid-cols-2">
+                  <div className="grid min-w-0 grid-cols-1 gap-6">
+                    <BestHour best={plan.best} />
+                    <WeatherCard weather={weather} placeName={place.name} />
+                  </div>
+                  <Checklist tips={plan.evaluation.tips} dayKey={weather.localTime.slice(0, 10)} />
+                </div>
                 <HourlyStrip hours={weather.hourly} />
               </>
             )}
