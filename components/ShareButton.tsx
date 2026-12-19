@@ -26,6 +26,10 @@ export default function ShareButton({ payload }: { payload: SharePayload }) {
       <p className="mt-2 text-frost-200">
         Sends a read-only link with today&apos;s status and checklist only. No health details, no location.
       </p>
+      <p className="mt-2 text-base text-frost-300">
+        How it works: the status, the checklist wording and a time are packed into the link itself. We keep no copy on a server
+        and no account is involved. Anyone who has the link can read those few things, so share it only with people you trust.
+      </p>
       <button className="btn mt-5" onClick={share}>Share status link</button>
       <p role="status" className="mt-3 text-base text-go">{msg}</p>
     </section>

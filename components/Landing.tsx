@@ -9,6 +9,12 @@ const GAPS = [
   { t: "Caregivers are left guessing", d: "Family often wants to know if today is a good day to go out, without a phone call." },
 ];
 
+const FACTS = [
+  { t: "Numb hands and feet", d: "Cancer-care guidance says people with neuropathy should wear gloves and warm socks in winter and check feet and shoes for sores they may not feel.", src: "OncoLink, Peripheral Neuropathy", href: "https://www.oncolink.org/support/side-effects/neurological-side-effects/peripheral-neuropathy-nerve-damage/peripheral-neuropathy-nerve-damage" },
+  { t: "A weakened immune system", d: "A temperature of 100.4°F (38.0°C) or higher during low blood counts needs a call to the care team right away, and crowds are worth avoiding.", src: "OncoLink, Neutropenic Fever", href: "https://www.oncolink.org/cancer-treatment/hospital-helpers/oncologic-emergencies/neutropenic-fever" },
+  { t: "Falls", d: "The National Cancer Institute tells people with treatment nerve problems to take care to prevent falls and to wear shoes inside and out.", src: "NCI, Nerve Problems", href: "https://www.cancer.gov/about-cancer/treatment/side-effects/nerve-problems" },
+];
+
 /** First-visit story: the problem, how it works, and an honest note about the tips. Original copy. */
 export default function Landing() {
   return (
@@ -30,6 +36,20 @@ export default function Landing() {
             <li key={g.t} className="rounded-2xl border border-white/15 bg-white/5 p-5">
               <h3 className="text-xl font-semibold">{g.t}</h3>
               <p className="mt-2 text-frost-200">{g.d}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="facts-h" className="glass mx-auto w-full max-w-5xl p-6 sm:p-10">
+        <h2 id="facts-h" className="text-2xl font-semibold sm:text-3xl">What cancer-care guidance already says</h2>
+        <p className="mt-2 text-frost-200">Winter makes these real. We link the pages so you can read them yourself.</p>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+          {FACTS.map((f) => (
+            <li key={f.t} className="rounded-2xl border border-white/15 bg-white/5 p-5">
+              <h3 className="text-xl font-semibold">{f.t}</h3>
+              <p className="mt-2 text-frost-200">{f.d}</p>
+              <a className="mt-3 inline-block text-ice underline underline-offset-2" href={f.href} target="_blank" rel="noopener noreferrer">{f.src}</a>
             </li>
           ))}
         </ul>

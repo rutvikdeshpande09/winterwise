@@ -8,8 +8,8 @@ Built for the CodeTheCure Winter Hackathon, **Patient Experience & Support** tra
 
 **Live demo:** https://winterwise2026.vercel.app
 
-> **Not medical advice. Contact your care team.** All tips are general and conservative. 7 of
-> 28 were compared with the OncoLink page they cite; 21 are still `TODO-VERIFY` and none has been
+> **Not medical advice. Contact your care team.** All tips are general and conservative. 8 of
+> 28 were compared with the OncoLink or NCI page they cite; 20 are still `TODO-VERIFY` and none has been
 > reviewed by a clinician (see the end of this file).
 
 ## Setup
@@ -97,12 +97,12 @@ checklist wording.
 
 `data/rules.json` has 28 rules. Each has `verify: "SOURCE-CHECKED"` or `"TODO-VERIFY"`.
 
-**SOURCE-CHECKED (7)**, compared with the OncoLink page named in `sourceUrl`, with its review date:
-`neuro-cold`, `cold-caution`, `immune-care`, `immune-crowds`, `skin-cold`, `hair-cold`, `fatigue-snow`.
-`cold-caution` cites a page last reviewed in 2005. None is reviewed by a clinician.
+**SOURCE-CHECKED (8)**, compared with the OncoLink or National Cancer Institute page named in `sourceUrl`, with its review date:
+`neuro-cold`, `cold-caution`, `immune-care`, `immune-crowds`, `skin-cold`, `hair-cold`, `fatigue-snow`, `neuro-snow` (NCI).
+`cold-caution` cites a page last reviewed in 2005, and `neuro-snow` one from 2020. None is reviewed by a clinician.
 
-**TODO-VERIFY (21)**: `any-extreme-cold`, `any-storm`, `any-very-cold`, `any-cold`, `any-wind`,
-`any-snow-ice`, `cold-stay`, `cold-wind`, `neuro-stay`, `neuro-snow`, `neuro-ice`, `immune-cold`,
+**TODO-VERIFY (20)**: `any-extreme-cold`, `any-storm`, `any-very-cold`, `any-cold`, `any-wind`,
+`any-snow-ice`, `cold-stay`, `cold-wind`, `neuro-stay`, `neuro-ice`, `immune-cold`,
 `immune-wet`, `skin-wind`, `hair-wind`, `fatigue-ice`, `fatigue-cold`, `fatigue-fog`,
 `base-layers`, `base-tell`, `base-water`.
 

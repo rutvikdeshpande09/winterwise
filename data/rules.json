@@ -192,10 +192,13 @@
       }
     ],
     "severity": "caution",
-    "tip": "Wear shoes outdoors and take small, careful steps on wet or snowy ground.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY",
-    "note": "Partly supported ('Always wear shoes'), the snow link is ours."
+    "tip": "Wear shoes outdoors, and slow down. Give yourself extra time on wet or snowy ground.",
+    "source": "NCI",
+    "verify": "SOURCE-CHECKED",
+    "note": "Quoted: 'Wear shoes, both inside and outside' and 'Slow down and give yourself more time to do things.' The wet/snowy-ground trigger is ours.",
+    "sourceUrl": "https://www.cancer.gov/about-cancer/treatment/side-effects/nerve-problems",
+    "sourceTitle": "Nerve Problems (Peripheral Neuropathy) and Cancer Treatment",
+    "sourceReviewed": "Jan 15, 2020"
   },
   {
     "id": "neuro-ice",

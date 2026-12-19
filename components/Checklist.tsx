@@ -25,7 +25,7 @@ export default function Checklist({ tips, dayKey }: { tips: Tip[]; dayKey: strin
               <p className="mt-2 pl-10 text-base text-frost-300">
                 Source:{" "}
                 <a className="text-ice underline underline-offset-2" href={t.sourceUrl} target="_blank" rel="noopener noreferrer">
-                  OncoLink, {t.sourceTitle} (reviewed {t.sourceReviewed})
+                  {t.source === "NCI" ? "National Cancer Institute" : t.source}, {t.sourceTitle} (reviewed {t.sourceReviewed})
                 </a>
               </p>
             )}
