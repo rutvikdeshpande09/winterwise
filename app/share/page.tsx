@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useSyncExternalStore } from "react";
 import Link from "next/link";
-import Snow from "@/components/Snow";
+import SceneBackdrop from "@/components/SceneBackdrop";
 import Footer from "@/components/Footer";
 import StatusBadge from "@/components/StatusBadge";
 import { decodeShare, formatShareTime, tokenFromLocation } from "@/lib/share";
@@ -25,7 +25,7 @@ export default function SharePage() {
 
   return (
     <>
-      <Snow />
+      <SceneBackdrop params={data ? { status: data.s, windKmh: 8, snow: 0.4, fog: false } : { status: "IDLE", windKmh: 6, snow: 0.35, fog: false }} />
       <main className="relative z-10 mx-auto flex w-full min-w-0 max-w-3xl flex-col gap-8 px-5 py-12 sm:py-20">
         <header>
           <p className="font-display text-xl font-semibold text-ice">WinterWise · Caregiver view</p>

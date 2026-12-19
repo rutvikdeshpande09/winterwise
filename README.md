@@ -24,9 +24,15 @@ Node 20+. No API keys, no database, no auth. Pushes to `main` auto-deploy on Ver
 
 ## Screenshots
 
-| Onboarding (mobile) | Dashboard (mobile) | Dashboard (desktop) |
+Screenshots use simulated weather so all three states can be shown.
+
+| CAUTION | GO | STAY IN |
 |---|---|---|
-| ![Onboarding](docs/screenshots/onboarding-mobile.png) | ![Dashboard on mobile](docs/screenshots/dashboard-mobile.png) | ![Dashboard on desktop](docs/screenshots/dashboard-desktop.png) |
+| ![CAUTION](docs/gallery/1-caution.png) | ![GO](docs/gallery/2-go.png) | ![STAY IN](docs/gallery/3-stay-in.png) |
+
+| Onboarding | Your plan |
+|---|---|
+| ![Onboarding](docs/gallery/4-onboarding.png) | ![Your plan](docs/gallery/5-your-plan.png) |
 
 ## How it works
 
@@ -48,11 +54,27 @@ Node 20+. No API keys, no database, no auth. Pushes to `main` auto-deploy on Ver
 7. **Privacy.** Profile, place and ticked items live only in this browser. The only network
    calls are to Open-Meteo: coordinates for weather, a typed city name for search.
 
-## Design
+## Design and 3D
 
 See [`docs/design-system.md`](docs/design-system.md). Arctic frosted-glass look, Outfit and
-Atkinson Hyperlegible, 18px+ body, AA contrast, `prefers-reduced-motion` respected, canvas
-snow (no WebGL), mobile-first.
+Atkinson Hyperlegible, 18px+ body, AA contrast, mobile-first.
+
+The background is a real-time 3D scene (three.js) built from code, with no external 3D assets:
+a procedural igloo on low-poly hills under an aurora. It is driven by the data.
+
+- The igloo, doorway and aurora glow **green / amber / rose** to match GO / CAUTION / STAY IN.
+- Snow density follows precipitation and snow codes, drift follows wind speed, fog follows
+  fog codes.
+- The camera responds to the pointer and dollies in as you scroll. Cards tilt toward the mouse.
+- The status word decodes into place. Screen readers get the real text immediately.
+
+Safeguards: the scene loads after first paint and compiles shaders asynchronously. It falls back
+to light 2D canvas snow when WebGL is missing or only software-rendered (no real GPU), and renders a single
+still frame when `prefers-reduced-motion` is on. A darker glass layer and a scroll-driven scrim keep
+text contrast at AA over the scene. Append `?force3d=1` to force 3D on software GL (testing only).
+
+Measured with Lighthouse on a production build with a real GPU: desktop Performance 100; mobile
+Performance 83 on a cold run and 99 on a warm run; Accessibility and Best Practices 100.
 
 ## Editing the tips
 

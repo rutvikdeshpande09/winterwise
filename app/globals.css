@@ -48,8 +48,8 @@ body {
 h1, h2, h3 { font-family: var(--font-display), system-ui, sans-serif; letter-spacing: -0.01em; }
 
 .glass {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(8, 17, 29, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 1.75rem;
   box-shadow: 0 20px 60px -20px rgba(0, 10, 30, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
@@ -57,7 +57,7 @@ h1, h2, h3 { font-family: var(--font-display), system-ui, sans-serif; letter-spa
   .glass { backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); }
 }
 @supports not (backdrop-filter: blur(1px)) {
-  .glass { background: rgba(22, 40, 62, 0.92); }
+  .glass { background: rgba(14, 27, 44, 0.94); }
 }
 
 :focus-visible { outline: 3px solid var(--ice-400); outline-offset: 3px; border-radius: 0.5rem; }
@@ -71,7 +71,7 @@ h1, h2, h3 { font-family: var(--font-display), system-ui, sans-serif; letter-spa
 }
 .btn:hover { background: #b4e4fa; }
 .btn:disabled { opacity: .7; cursor: progress; }
-.btn-ghost { background: transparent; color: var(--frost-50); border: 1px solid rgba(255,255,255,.3); }
+.btn-ghost { background: rgba(8, 17, 29, 0.6); color: var(--frost-50); border: 1px solid rgba(255,255,255,.3); }
 .btn-ghost:hover { background: rgba(255,255,255,.08); }
 
 @keyframes breathe { 0%,100% { opacity: .55; } 50% { opacity: .9; } }
@@ -82,3 +82,14 @@ h1, h2, h3 { font-family: var(--font-display), system-ui, sans-serif; letter-spa
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+.brackets { position: relative; }
+.brackets::before, .brackets::after {
+  content: ""; position: absolute; width: 1.75rem; height: 1.75rem; pointer-events: none;
+  border: 2px solid rgba(143, 211, 244, 0.7);
+}
+.brackets::before { top: 1rem; left: 1rem; border-right: 0; border-bottom: 0; border-top-left-radius: .5rem; }
+.brackets::after { bottom: 1rem; right: 1rem; border-left: 0; border-top: 0; border-bottom-right-radius: .5rem; }
+
+@keyframes nudge { 0%,100% { transform: translateY(0); opacity: .6; } 50% { transform: translateY(6px); opacity: 1; } }
+.nudge { animation: nudge 2.4s ease-in-out infinite; }

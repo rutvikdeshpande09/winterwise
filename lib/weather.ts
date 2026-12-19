@@ -80,3 +80,8 @@ export function describeCode(code: number): { label: string; snow: boolean; rain
 
 /** Freezing rain/drizzle makes ice underfoot. */
 export const isFreezingPrecip = (code: number) => [56, 57, 66, 67].includes(code);
+
+/** 0..1: how snowy the scene should look. */
+export function snowAmount(w: { code: number; precipMm: number }): number {
+  return describeCode(w.code).snow ? 1 : Math.min(0.8, w.precipMm / 2);
+}
