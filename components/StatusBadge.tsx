@@ -46,8 +46,10 @@ export default function StatusBadge({ status, reason, hud }: { status: Status; r
           <p className="mt-3 text-2xl font-semibold">{s.sub}</p>
           <p className="mx-auto mt-3 max-w-md text-frost-200">{reason}</p>
           {hud && (
-            <p aria-hidden="true" className="mt-6 font-mono text-sm tracking-wider text-frost-300">
-              {hud}
+            <p aria-hidden="true" className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-1 font-mono text-base tracking-wider text-frost-300">
+              {hud.split(" · ").map((seg) => (
+                <span key={seg} className="whitespace-nowrap">{seg}</span>
+              ))}
             </p>
           )}
         </div>

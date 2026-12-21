@@ -20,7 +20,7 @@ export default function Landing() {
   return (
     <div className="grid gap-12">
       <section className="rise glass brackets mx-auto w-full max-w-3xl p-6 text-center sm:p-12">
-        <p className="font-mono text-sm uppercase tracking-widest text-ice">Patient experience and support</p>
+        <p className="font-mono text-base uppercase tracking-widest text-ice">Patient experience and support</p>
         <h1 className="mt-3 text-4xl font-semibold leading-tight sm:text-6xl">Is today a good day to go outside?</h1>
         <p className="mx-auto mt-5 max-w-2xl text-xl text-frost-100">
           WinterWise turns live weather into a winter safety plan for people in cancer treatment, shaped by the side effects they actually have.

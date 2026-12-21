@@ -49,3 +49,13 @@ Status is never colour-only: each state also has a word, an icon shape and a sen
 ## Guardrails
 - WCAG AA contrast, visible 3px focus ring, semantic landmarks, labelled inputs, `aria-live`
   on status. No images, no client libraries beyond React. Target Lighthouse mobile 90+.
+
+## Polish checklist (applied before publishing)
+- Meta tags and a 1200x630 preview image (`public/og.png`), plus canonical URL and Twitter card.
+- Eased page gradient (many stops) so there are no visible bands.
+- Slashed zeros and tabular digits on monospace readouts.
+- Top-edge highlights on glass and buttons; shadows tinted blue, not grey.
+- Nothing scrolls sideways: the hourly list is a wrapping grid, not a carousel.
+- Smallest text is 16px. Status is spelled out in words, never colour alone.
+- Header controls stay on one line on a phone. Full-height sections use `svh`.
+- Visible focus ring kept on every control.

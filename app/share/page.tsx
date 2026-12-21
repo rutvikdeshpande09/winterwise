@@ -39,7 +39,7 @@ export default function SharePage() {
               <ul className="mt-5 grid list-disc gap-3 pl-6">
                 {data.c.map((x, i) => <li key={i}>{x}</li>)}
               </ul>
-              <p className="mt-4 text-sm text-frost-300">The weather may have changed since this was shared.</p>
+              <p className="mt-4 text-base text-frost-300">The weather may have changed since this was shared.</p>
             </section>
           </>
         ) : (

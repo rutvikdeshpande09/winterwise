@@ -27,8 +27,8 @@ export default function WeekAhead({ days }: { days: DayOutlook[] }) {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 shrink-0" aria-hidden="true"><path d={ICON[d.status]} /></svg>
               {WORD[d.status]}
             </p>
-            <p className="mt-1 text-sm text-frost-200">{fmtTemp(d.minFeelsC, u, true)} to {fmtTemp(d.maxFeelsC, u)}</p>
-            <p className="text-sm text-frost-300">{d.bestHour !== null ? `Best: ${ampm(d.bestHour)}` : "No window"}</p>
+            <p className="mt-1 text-base text-frost-200">{fmtTemp(d.minFeelsC, u, true)} to {fmtTemp(d.maxFeelsC, u)}</p>
+            <p className="text-base text-frost-300">{d.bestHour !== null ? `Best: ${ampm(d.bestHour)}` : "No window"}</p>
           </li>
         ))}
       </ol>

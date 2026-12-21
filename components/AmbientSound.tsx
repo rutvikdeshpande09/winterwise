@@ -48,8 +48,8 @@ export default function AmbientSound({ windKmh }: { windKmh: number }) {
   }, [on]);
 
   return (
-    <button type="button" aria-pressed={on} onClick={() => setOn((v) => !v)} className="btn btn-ghost !min-h-[2.75rem] !px-4 !text-base">
-      {on ? "Wind sound: on" : "Wind sound: off"}
+    <button type="button" aria-label="Wind sound" aria-pressed={on} onClick={() => setOn((v) => !v)} className="btn btn-ghost !min-h-[2.75rem] !px-4 !text-base">
+      {on ? "Sound: on" : "Sound: off"}
     </button>
   );
 }

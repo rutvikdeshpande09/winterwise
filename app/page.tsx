@@ -121,8 +121,8 @@ export default function Home() {
           <p className="inline-block rounded-full bg-night-950/70 px-4 py-1 font-display text-xl font-semibold text-ice">WinterWise</p>
           <div className="flex flex-wrap items-center gap-2">
             <UnitToggle />
-            <button type="button" aria-pressed={scene3d} onClick={() => setScene3d(!scene3d)} className="btn btn-ghost !min-h-[2.75rem] !px-4 !text-base">
-              {scene3d ? "3D scene: on" : "3D scene: off"}
+            <button type="button" aria-label="3D scene" aria-pressed={scene3d} onClick={() => setScene3d(!scene3d)} className="btn btn-ghost !min-h-[2.75rem] !px-4 !text-base">
+              {scene3d ? "3D: on" : "3D: off"}
             </button>
             <AmbientSound windKmh={scene.windKmh} />
           </div>
