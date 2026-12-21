@@ -67,7 +67,7 @@ export default function Landing() {
           ))}
         </ol>
         <p className="mt-6 rounded-2xl border border-ice/40 bg-ice/10 p-4 text-frost-100">
-          <span className="font-bold">Honest by design.</span> Tips link to the OncoLink page they came from when we have checked one. The rest are marked as still being reviewed. WinterWise is not medical advice and has not been reviewed by a clinician. Call your care team with any concern.
+          <span className="font-bold">Honest by design.</span> Tips link to the OncoLink page they came from when we have checked one. The rest are marked as still being reviewed. Bhavesh Adivi, CTO of CodeTheCure, looked over the wording and cut-offs. WinterWise has not been reviewed by a clinician and is not medical advice. Call your care team with any concern.
         </p>
       </section>
     </div>

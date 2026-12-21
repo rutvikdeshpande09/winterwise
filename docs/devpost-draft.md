@@ -49,11 +49,15 @@ WinterWise turns your treatment side effects and the live local weather into a c
 - A rules engine a clinician can actually review, because it is one JSON file, and it can explain every answer.
 - In local Lighthouse runs on a production build: desktop Performance 100; mobile Performance 97 to 98; Accessibility, Best Practices and SEO 100.
 
+## Review
+Bhavesh Adivi, CTO of CodeTheCure, looked over all 28 tips and agreed to be named. He found two cut-offs too mild (the "tell someone where you are going" and "bring a warm drink" tips), and we lowered both to freezing. This was a wording and threshold review, not a clinical one, and the app says so.
+
 ## What we learned
 Good health-adjacent software is mostly restraint: saying less, saying it clearly, being honest about what is unverified, and keeping a person's data on their own device.
 
 ## What's next for WinterWise
 - Have an oncology clinician or nurse review every rule, threshold and source.
+- Add a hydration reminder for dry winter air and skin-care warning signs for a weakened immune system, once each can be source-checked (both were suggested by our reviewer).
 - Let care teams supply their own rule sets for specific treatments.
 - Add reminders before the best hour of the day.
 - Add more languages.

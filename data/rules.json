@@ -445,14 +445,14 @@
       {
         "metric": "feelsC",
         "op": "<=",
-        "value": 5
+        "value": 0
       }
     ],
     "severity": "info",
     "tip": "Let someone know where you are going and when you expect to arrive.",
     "source": "CDC",
     "verify": "SOURCE-CHECKED",
-    "note": "CDC advises telling someone your destination and expected arrival for trips outdoors. The 41°F trigger is ours.",
+    "note": "CDC advises telling someone your destination and expected arrival for trips outdoors. The 32°F (0°C) trigger is ours, lowered from 41°F after reviewer feedback that 41°F was too mild.",
     "sourceUrl": "https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html",
     "sourceTitle": "Safety Guidelines: During & After a Winter Storm",
     "sourceReviewed": "Aug 25, 2026"
@@ -464,14 +464,14 @@
       {
         "metric": "feelsC",
         "op": "<=",
-        "value": 15
+        "value": 0
       }
     ],
     "severity": "info",
     "tip": "Bring a warm drink and keep your phone charged.",
     "source": "Care team",
     "verify": "TODO-VERIFY",
-    "note": "General safety wording, not yet checked against a source."
+    "note": "General safety wording, not yet checked against a source. Trigger lowered from 59°F to 32°F (0°C) after reviewer feedback that 59°F was too mild."
   },
   {
     "id": "immune-crowds",

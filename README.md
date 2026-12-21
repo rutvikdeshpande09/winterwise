@@ -107,6 +107,12 @@ Triggers (the temperatures, wind speeds and so on) are the app's own choices, no
 `cold-caution` cites a page last reviewed in 2005. A source supports the advice only, and no tip is
 reviewed by a clinician.
 
+**Reviewer feedback (Dec 21, 2026).** Bhavesh Adivi, CTO of CodeTheCure, looked over all 28 tips and
+gave permission to be named. He marked 26 as fine and found two cut-offs too mild: `base-tell` (41°F)
+and `base-water` (59°F). Both now trigger at 32°F (0°C). He also suggested a hydration reminder for dry
+winter air and a note to watch for skin cracking or infection signs when the immune system is weakened.
+Those are not added yet, because they would need a source check. This was not a clinical review.
+
 **TODO-VERIFY (13)**: `any-storm`, `any-wind`, `any-snow-ice`, `cold-stay`, `neuro-stay`, `neuro-ice`,
 `immune-cold`, `skin-wind`, `hair-wind`, `fatigue-ice`, `fatigue-cold`, `fatigue-fog`, `base-water`.
 
