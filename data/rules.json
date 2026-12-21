@@ -491,5 +491,37 @@
     "sourceReviewed": "Feb 9, 2026",
     "verify": "SOURCE-CHECKED",
     "note": "Matches OncoLink's advice on avoiding crowds and washing hands when blood counts are low."
+  },
+  {
+    "id": "any-hydrate",
+    "sideEffect": "any",
+    "condition": [
+      {
+        "metric": "feelsC",
+        "op": "<=",
+        "value": 5
+      }
+    ],
+    "severity": "info",
+    "tip": "Winter air is dry. Keep sipping water through the day, even if you do not feel thirsty.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY",
+    "note": "Suggested by reviewer Bhavesh Adivi (CTO of CodeTheCure, not a clinician). General wording, not yet checked against a source."
+  },
+  {
+    "id": "immune-skin-check",
+    "sideEffect": "immune",
+    "condition": [
+      {
+        "metric": "feelsC",
+        "op": "<=",
+        "value": 0
+      }
+    ],
+    "severity": "info",
+    "tip": "Cold, dry air can crack skin. If you see a crack, redness or swelling, tell your care team.",
+    "source": "Care team",
+    "verify": "TODO-VERIFY",
+    "note": "Suggested by reviewer Bhavesh Adivi (CTO of CodeTheCure, not a clinician). General wording, not yet checked against a source."
   }
 ]

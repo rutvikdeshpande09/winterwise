@@ -9,7 +9,7 @@ Built for the CodeTheCure Winter Hackathon, **Patient Experience & Support** tra
 **Live demo:** https://winterwise2026.vercel.app
 
 > **Not medical advice. Contact your care team.** All tips are general and conservative. 15 of
-> 28 were compared with the OncoLink, NCI or CDC page they cite; 13 are still `TODO-VERIFY` and none has been
+> 30 were compared with the OncoLink, NCI or CDC page they cite; 15 are still `TODO-VERIFY` and none has been
 > reviewed by a clinician (see the end of this file).
 
 ## Setup
@@ -95,7 +95,7 @@ checklist wording.
 
 ## Tip verification status
 
-`data/rules.json` has 28 rules. Each has `verify: "SOURCE-CHECKED"` or `"TODO-VERIFY"`, and checked ones carry
+`data/rules.json` has 30 rules. Each has `verify: "SOURCE-CHECKED"` or `"TODO-VERIFY"`, and checked ones carry
 `sourceUrl`, `sourceTitle` and `sourceReviewed`. Tips paraphrase their sources; they are not copied.
 
 **SOURCE-CHECKED (15)**, compared with the public page named in `sourceUrl`:
@@ -107,14 +107,14 @@ Triggers (the temperatures, wind speeds and so on) are the app's own choices, no
 `cold-caution` cites a page last reviewed in 2005. A source supports the advice only, and no tip is
 reviewed by a clinician.
 
-**Reviewer feedback (Dec 21, 2026).** Bhavesh Adivi, CTO of CodeTheCure, looked over all 28 tips and
+**Reviewer feedback (Dec 21, 2026).** Bhavesh Adivi, CTO of CodeTheCure, looked over the first 28 tips and
 gave permission to be named. He marked 26 as fine and found two cut-offs too mild: `base-tell` (41°F)
 and `base-water` (59°F). Both now trigger at 32°F (0°C). He also suggested a hydration reminder for dry
 winter air and a note to watch for skin cracking or infection signs when the immune system is weakened.
-Those are not added yet, because they would need a source check. This was not a clinical review.
+Both were added as `any-hydrate` and `immune-skin-check`, marked TODO-VERIFY because no source has been checked. This was not a clinical review.
 
-**TODO-VERIFY (13)**: `any-storm`, `any-wind`, `any-snow-ice`, `cold-stay`, `neuro-stay`, `neuro-ice`,
-`immune-cold`, `skin-wind`, `hair-wind`, `fatigue-ice`, `fatigue-cold`, `fatigue-fog`, `base-water`.
+**TODO-VERIFY (15)**: `any-storm`, `any-wind`, `any-snow-ice`, `cold-stay`, `neuro-stay`, `neuro-ice`,
+`immune-cold`, `skin-wind`, `hair-wind`, `fatigue-ice`, `fatigue-cold`, `fatigue-fog`, `base-water`, `any-hydrate`, `immune-skin-check`.
 
 A printable review sheet for clinicians is in `docs/WinterWise-tip-review-sheet.pdf`
 (rebuild with `python3 scripts/review_sheet.py out.html`).

@@ -1,5 +1,7 @@
 # Devpost submission draft
 
+> Superseded by `docs/DEVPOST-COPY-PASTE.md` (final text) and `docs/VIDEO-SCRIPT.md` (video). Use those.
+
 Counts were measured in code. Items in [brackets] need you. Paste each block into the matching Devpost field.
 
 ## General info
@@ -50,14 +52,14 @@ WinterWise turns your treatment side effects and the live local weather into a c
 - In local Lighthouse runs on a production build: desktop Performance 100; mobile Performance 97 to 98; Accessibility, Best Practices and SEO 100.
 
 ## Review
-Bhavesh Adivi, CTO of CodeTheCure, looked over all 28 tips and agreed to be named. He found two cut-offs too mild (the "tell someone where you are going" and "bring a warm drink" tips), and we lowered both to freezing. This was a wording and threshold review, not a clinical one, and the app says so.
+Bhavesh Adivi, CTO of CodeTheCure, looked over the first 28 tips and agreed to be named. He suggested two more tips, which we added and marked unverified. He also found two cut-offs too mild (the "tell someone where you are going" and "bring a warm drink" tips), and we lowered both to freezing. This was a wording and threshold review, not a clinical one, and the app says so.
 
 ## What we learned
 Good health-adjacent software is mostly restraint: saying less, saying it clearly, being honest about what is unverified, and keeping a person's data on their own device.
 
 ## What's next for WinterWise
 - Have an oncology clinician or nurse review every rule, threshold and source.
-- Add a hydration reminder for dry winter air and skin-care warning signs for a weakened immune system, once each can be source-checked (both were suggested by our reviewer).
+- Source-check the 15 remaining tips, including the hydration and skin-check tips our reviewer suggested.
 - Let care teams supply their own rule sets for specific treatments.
 - Add reminders before the best hour of the day.
 - Add more languages.
@@ -86,7 +88,7 @@ A real-time 3D snowy forest, built from code with no external assets, reacts to 
 
 Privacy is built in: no accounts, no database. Everything stays in the browser, and the only outside requests go to Open-Meteo.
 
-Every rule lives in one JSON file so a clinician can review it. Fifteen of 28 tips are compared with the OncoLink, NCI or CDC page they cite; the rest are marked for verification. WinterWise is a support tool, not medical advice.
+Every rule lives in one JSON file so a clinician can review it. Fifteen of 30 tips are compared with the OncoLink, NCI or CDC page they cite; the rest are marked for verification. WinterWise is a support tool, not medical advice.
 
 ## Additional info
 - Category: Patient Experience & Support
