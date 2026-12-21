@@ -160,7 +160,13 @@ export default function Home() {
                   <button className="btn btn-ghost mt-3 !min-h-[3rem] !text-base" onClick={() => { setWxError(false); setReload((n) => n + 1); }}>Try again</button>
                 </div>
               )}
-              {!weather && !wxError && <p role="status" className="glass p-6">Checking the sky…</p>}
+              {!weather && !wxError && (
+                <div role="status" aria-live="polite" className="grid gap-4">
+                  <p className="glass p-6">Checking the sky…</p>
+                  <div aria-hidden="true" className="skeleton h-28 rounded-3xl" />
+                  <div aria-hidden="true" className="skeleton h-14 rounded-2xl" />
+                </div>
+              )}
               {weather && plan && cond && (
                 <>
                   <StatusBadge status={plan.evaluation.status} reason={plan.evaluation.reason} hud={hudLine(place, when, cond, units)} />

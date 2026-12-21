@@ -40,6 +40,7 @@ export default function SharePage() {
                 {data.c.map((x, i) => <li key={i}>{x}</li>)}
               </ul>
               <p className="mt-4 text-base text-frost-300">The weather may have changed since this was shared.</p>
+              <p className="mt-2 text-base text-frost-300">This text came from the link itself. Only trust links from someone you know, and call their care team for medical questions.</p>
             </section>
           </>
         ) : (
