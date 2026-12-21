@@ -10,10 +10,13 @@
       }
     ],
     "severity": "stay",
-    "tip": "It is dangerously cold out. Stay indoors today if you can, and ask someone else to run errands.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY",
-    "note": "General safety wording, not yet checked against a source."
+    "tip": "It is extremely cold out. Try to stay indoors today.",
+    "source": "CDC",
+    "verify": "SOURCE-CHECKED",
+    "note": "CDC says to try to stay indoors when it is extremely cold. The -4°F trigger is ours. We dropped 'ask someone to run errands' because no source says it.",
+    "sourceUrl": "https://www.cdc.gov/winter-weather/prevention/index.html",
+    "sourceTitle": "Preventing Hypothermia",
+    "sourceReviewed": "Aug 25, 2026"
   },
   {
     "id": "any-storm",
@@ -42,10 +45,13 @@
       }
     ],
     "severity": "caution",
-    "tip": "Keep time outside short. Cover your nose, mouth, ears and hands.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY",
-    "note": "General safety wording, not yet checked against a source."
+    "tip": "Keep trips outside as brief as you can. Wear a hat, and cover your face and mouth with a scarf.",
+    "source": "CDC",
+    "verify": "SOURCE-CHECKED",
+    "note": "CDC says to keep trips outside brief, wear a hat, and cover the face and mouth. The 14°F trigger is ours.",
+    "sourceUrl": "https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html",
+    "sourceTitle": "Safety Guidelines: During & After a Winter Storm",
+    "sourceReviewed": "Aug 25, 2026"
   },
   {
     "id": "any-cold",
@@ -58,10 +64,13 @@
       }
     ],
     "severity": "info",
-    "tip": "Dress in warm layers and keep a spare pair of dry gloves or socks nearby.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY",
-    "note": "General safety wording, not yet checked against a source."
+    "tip": "Dress in layers, and try to stay dry.",
+    "source": "CDC",
+    "verify": "SOURCE-CHECKED",
+    "note": "CDC advises dressing in layers and says wet clothing chills the body quickly. The 32°F trigger is ours.",
+    "sourceUrl": "https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html",
+    "sourceTitle": "Safety Guidelines: During & After a Winter Storm",
+    "sourceReviewed": "Aug 25, 2026"
   },
   {
     "id": "any-wind",
@@ -141,10 +150,13 @@
       }
     ],
     "severity": "caution",
-    "tip": "Wear a scarf or face covering to soften cold wind on your face and throat.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY",
-    "note": "General safety wording, not yet checked against a source."
+    "tip": "Wear a scarf or knit mask to cover your face and mouth.",
+    "source": "CDC",
+    "verify": "SOURCE-CHECKED",
+    "note": "CDC recommends a scarf or knit mask over the face and mouth. The wind trigger is ours; the source does not mention wind.",
+    "sourceUrl": "https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html",
+    "sourceTitle": "Safety Guidelines: During & After a Winter Storm",
+    "sourceReviewed": "Aug 25, 2026"
   },
   {
     "id": "neuro-stay",
@@ -173,10 +185,10 @@
       }
     ],
     "severity": "caution",
-    "tip": "Wear gloves and warm socks. Check your feet and shoes at the start and end of the day for redness, blisters or sores you may not feel.",
+    "tip": "Keep your hands and feet covered and warm. At the start and end of the day, look over your feet and shoes for redness, blisters or sores you may not feel.",
     "source": "OncoLink",
     "verify": "SOURCE-CHECKED",
-    "note": "Quoted: 'Wear gloves and warm socks, especially in winter' and the daily foot and shoe check.",
+    "note": "Matches OncoLink's neuropathy advice on keeping hands and feet covered in winter and checking feet and shoes daily. Reworded, not copied.",
     "sourceUrl": "https://www.oncolink.org/support/side-effects/neurological-side-effects/peripheral-neuropathy-nerve-damage/peripheral-neuropathy-nerve-damage",
     "sourceTitle": "Peripheral Neuropathy (Nerve Damage)",
     "sourceReviewed": "Feb 13, 2026"
@@ -195,7 +207,7 @@
     "tip": "Wear shoes outdoors, and slow down. Give yourself extra time on wet or snowy ground.",
     "source": "NCI",
     "verify": "SOURCE-CHECKED",
-    "note": "Quoted: 'Wear shoes, both inside and outside' and 'Slow down and give yourself more time to do things.' The wet/snowy-ground trigger is ours.",
+    "note": "Matches NCI advice to wear shoes inside and out and to slow down and allow more time. The wet or snowy-ground trigger is ours.",
     "sourceUrl": "https://www.cancer.gov/about-cancer/treatment/side-effects/nerve-problems",
     "sourceTitle": "Nerve Problems (Peripheral Neuropathy) and Cancer Treatment",
     "sourceReviewed": "Jan 15, 2020"
@@ -243,10 +255,13 @@
       }
     ],
     "severity": "info",
-    "tip": "Try not to get wet or chilled. Change into dry clothes as soon as you are back inside.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY",
-    "note": "Our heuristic."
+    "tip": "Try to stay dry, because wet clothing chills the body quickly.",
+    "source": "CDC",
+    "verify": "SOURCE-CHECKED",
+    "note": "CDC says wet clothing chills the body quickly. Changing clothes on arrival is common sense but not in the source, so we removed it.",
+    "sourceUrl": "https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html",
+    "sourceTitle": "Safety Guidelines: During & After a Winter Storm",
+    "sourceReviewed": "Aug 25, 2026"
   },
   {
     "id": "immune-care",
@@ -262,7 +277,7 @@
     "tip": "If your temperature is 100.4°F (38.0°C) or higher, call your care team right away.",
     "source": "OncoLink",
     "verify": "SOURCE-CHECKED",
-    "note": "Quoted threshold. The condition (cold day) is our own trigger; the advice applies any day.",
+    "note": "Uses OncoLink's fever threshold. The cold-day trigger is ours; the advice applies any day.",
     "sourceUrl": "https://www.oncolink.org/cancer-treatment/hospital-helpers/oncologic-emergencies/neutropenic-fever",
     "sourceTitle": "Neutropenic Fever",
     "sourceReviewed": "Jul 24, 2026"
@@ -281,7 +296,7 @@
     "tip": "Moisturize with a cream or emollient, and protect your skin from the cold.",
     "source": "OncoLink",
     "verify": "SOURCE-CHECKED",
-    "note": "Quoted: 'Protect your skin from extreme cold or heat' and the emollient advice.",
+    "note": "Matches OncoLink's skin-care advice to use an emollient and protect skin from extreme cold.",
     "sourceUrl": "https://www.oncolink.org/support/side-effects/skin-hair-nail-side-effects/nail-and-skin-care",
     "sourceTitle": "Nail and Skin Care",
     "sourceReviewed": "Feb 10, 2026"
@@ -351,7 +366,7 @@
     "tip": "Save your energy for what matters most today, allow extra time, and ask someone for help or to go with you.",
     "source": "OncoLink",
     "verify": "SOURCE-CHECKED",
-    "note": "Quoted: 'Save up energy for when you need or want it most' and 'Ask for help'.",
+    "note": "Matches OncoLink's fatigue advice to save energy for what matters most and to ask for help.",
     "sourceUrl": "https://www.oncolink.org/support/side-effects/other-side-effects/fatigue-and-cancer/managing-fatigue",
     "sourceTitle": "Managing Fatigue",
     "sourceReviewed": "Mar 17, 2026"
@@ -415,10 +430,13 @@
       }
     ],
     "severity": "info",
-    "tip": "Layer up: a warm inner layer, an insulating layer, and a wind-proof outer layer.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY",
-    "note": "General safety wording, not yet checked against a source."
+    "tip": "Layer up: a warm inner layer that does not hold moisture, an insulating layer, and an outer layer that blocks wind, rain and snow.",
+    "source": "CDC",
+    "verify": "SOURCE-CHECKED",
+    "note": "Paraphrases CDC's three-layer advice. The 50°F trigger is ours.",
+    "sourceUrl": "https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html",
+    "sourceTitle": "Safety Guidelines: During & After a Winter Storm",
+    "sourceReviewed": "Aug 25, 2026"
   },
   {
     "id": "base-tell",
@@ -431,10 +449,13 @@
       }
     ],
     "severity": "info",
-    "tip": "Tell someone where you are going and when you expect to be back.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY",
-    "note": "General safety wording, not yet checked against a source."
+    "tip": "Let someone know where you are going and when you expect to arrive.",
+    "source": "CDC",
+    "verify": "SOURCE-CHECKED",
+    "note": "CDC advises telling someone your destination and expected arrival for trips outdoors. The 41°F trigger is ours.",
+    "sourceUrl": "https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html",
+    "sourceTitle": "Safety Guidelines: During & After a Winter Storm",
+    "sourceReviewed": "Aug 25, 2026"
   },
   {
     "id": "base-water",
@@ -469,6 +490,6 @@
     "sourceTitle": "Low White Blood Cell Count (Neutropenia)",
     "sourceReviewed": "Feb 9, 2026",
     "verify": "SOURCE-CHECKED",
-    "note": "Quoted crowd and hand-washing advice."
+    "note": "Matches OncoLink's advice on avoiding crowds and washing hands when blood counts are low."
   }
 ]

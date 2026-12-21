@@ -14,7 +14,7 @@ export interface Rule {
   condition: Clause[];
   severity: Severity;
   tip: string;
-  source: "OncoLink" | "NCI" | "Care team";
+  source: "OncoLink" | "NCI" | "CDC" | "Care team";
   /** SOURCE-CHECKED: the wording was compared with the linked page. It is NOT clinician-reviewed. */
   verify: "TODO-VERIFY" | "SOURCE-CHECKED";
   sourceUrl?: string;

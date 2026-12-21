@@ -23,7 +23,7 @@ WinterWise turns your treatment side effects and the live local weather into a c
 - **Get your status.** A large **GO / CAUTION / STAY IN** badge is the first thing you see, with a word, an icon and a sentence, never colour alone. Behind it, a real-time 3D snowy forest tints green, amber or rose to match, and the snowfall, wind, fog, daylight and aurora follow the live forecast. Move the pointer to look around, scroll to walk through the snow, click for a gust.
 - **Scrub through time.** Drag a slider through the next 24 hours and the status, the scene and the checklist change with it. A 24-hour chart colours every hour by your status, a morning-to-night timeline summarizes the day, and a week-ahead view gives each day's status and best hour.
 - **Understand it.** A "Why this status?" panel lists exactly which rules fired and why, in plain words.
-- **Follow a short checklist.** Three to five general tips, most important first. Tips we have compared with an OncoLink or National Cancer Institute page link to it.
+- **Follow a short checklist.** Three to five general tips, most important first. Tips we have compared with an OncoLink, National Cancer Institute or CDC page link to it.
 - **Find the best hour.** We score each hour from 8am to 6pm and suggest the gentlest window.
 - **Keep a caregiver in the loop.** One tap makes a read-only link with only the status and the checklist. No health details, no location.
 - **Bring it to an appointment.** Print or save a one-page plan as a PDF.
@@ -39,7 +39,7 @@ WinterWise turns your treatment side effects and the live local weather into a c
 - **Tested.** A Vitest suite covers the rules engine, the week outlook, the share-link round trip and unit conversion.
 
 ## Challenges we ran into
-- **Saying something useful without giving medical advice.** We kept tips general and conservative, labelled the app "Not medical advice", and marked each tip as either compared with an OncoLink or National Cancer Institute page or still needing verification, instead of presenting anything as fact. We removed tips we could not support.
+- **Saying something useful without giving medical advice.** We kept tips general and conservative, labelled the app "Not medical advice", and marked each tip as either compared with an OncoLink, National Cancer Institute or CDC page or still needing verification, instead of presenting anything as fact. We removed tips we could not support.
 - **Sharing without leaking.** A caregiver link must not reveal a diagnosis, so tips use neutral action language and the link holds only the status, checklist and time. Our first version put it in the URL fragment and some apps dropped it, so we moved it to a query string and re-tested.
 - **Real 3D without hurting readability or speed.** Realistic trees, snow and sky had to stay readable behind text and fast on phones. We darken the glass and scene on scroll, build the scene in stages, compile shaders asynchronously, cap the frame rate and use a lighter scene on phones.
 - **Designing for tired, cold-numb and low-vision users.** That meant big type and targets, calm motion, and a status readable at a glance.
@@ -72,7 +72,7 @@ Next.js, React, TypeScript, Tailwind CSS, Node.js, Vercel, GitHub, Open-Meteo Fo
 - Gallery (3:2, 1500x1000), in `docs/gallery/`: `1-caution.png`, `2-go.png`, `3-stay-in.png`, `4-landing.png`, `5-your-plan.png`, `6-day-and-week.png`. They use simulated weather so all three states can be shown.
 - Video demo link: [YouTube or Vimeo URL after you upload]
 
-## Abstract (295/300 words)
+## Abstract (296/300 words)
 
 WinterWise helps people in cancer treatment get through winter more safely. Cold, wind, snow and ice affect people differently depending on their side effects: numb hands and feet, a weakened immune system, fragile skin, hair loss, or fatigue and dizziness. Weather apps give everyone one answer.
 
@@ -82,7 +82,7 @@ A real-time 3D snowy forest, built from code with no external assets, reacts to 
 
 Privacy is built in: no accounts, no database. Everything stays in the browser, and the only outside requests go to Open-Meteo.
 
-Every rule lives in one JSON file so a clinician can review it. Eight of 28 tips are compared with the OncoLink or NCI page they cite; the rest are marked for verification. WinterWise is a support tool, not medical advice.
+Every rule lives in one JSON file so a clinician can review it. Fifteen of 28 tips are compared with the OncoLink, NCI or CDC page they cite; the rest are marked for verification. WinterWise is a support tool, not medical advice.
 
 ## Additional info
 - Category: Patient Experience & Support
@@ -107,6 +107,6 @@ Record in daytime in a cold-weather city so the best-hour card shows a real hour
 | 1:50-2:15 | Checklist, click a source link, open Why this status? | "A short checklist, most important first. Tips link to the OncoLink page they were compared with. Why this status shows exactly which rules fired." |
 | 2:15-2:30 | Morning-to-night timeline, week ahead, flip to °C | "A morning-to-night timeline and a week ahead, in Fahrenheit or Celsius." |
 | 2:30-2:45 | Share link opened in a second tab, then the print preview | "A caregiver gets a read-only link with only the status and checklist. No health details, no location. You can print the plan for your care team." |
-| 2:45-3:00 | Open data/rules.json briefly, then logo and URL | "Every rule is plain data a clinician can review. Seven tips are source-checked, the rest are marked for review, and it is not medical advice. WinterWise: a calmer winter, built around you." |
+| 2:45-3:00 | Open data/rules.json briefly, then logo and URL | "Every rule is plain data a clinician can review. Fifteen tips are source-checked, the rest are marked for review, and it is not medical advice. WinterWise: a calmer winter, built around you." |
 
 Tips: keep the pointer slow, no music with lyrics, show the "Not medical advice" footer once, and leave the wind sound off unless you narrate over it.

@@ -8,8 +8,8 @@ Built for the CodeTheCure Winter Hackathon, **Patient Experience & Support** tra
 
 **Live demo:** https://winterwise2026.vercel.app
 
-> **Not medical advice. Contact your care team.** All tips are general and conservative. 8 of
-> 28 were compared with the OncoLink or NCI page they cite; 20 are still `TODO-VERIFY` and none has been
+> **Not medical advice. Contact your care team.** All tips are general and conservative. 15 of
+> 28 were compared with the OncoLink, NCI or CDC page they cite; 13 are still `TODO-VERIFY` and none has been
 > reviewed by a clinician (see the end of this file).
 
 ## Setup
@@ -95,15 +95,22 @@ checklist wording.
 
 ## Tip verification status
 
-`data/rules.json` has 28 rules. Each has `verify: "SOURCE-CHECKED"` or `"TODO-VERIFY"`.
+`data/rules.json` has 28 rules. Each has `verify: "SOURCE-CHECKED"` or `"TODO-VERIFY"`, and checked ones carry
+`sourceUrl`, `sourceTitle` and `sourceReviewed`. Tips paraphrase their sources; they are not copied.
 
-**SOURCE-CHECKED (8)**, compared with the OncoLink or National Cancer Institute page named in `sourceUrl`, with its review date:
-`neuro-cold`, `cold-caution`, `immune-care`, `immune-crowds`, `skin-cold`, `hair-cold`, `fatigue-snow`, `neuro-snow` (NCI).
-`cold-caution` cites a page last reviewed in 2005, and `neuro-snow` one from 2020. None is reviewed by a clinician.
+**SOURCE-CHECKED (15)**, compared with the public page named in `sourceUrl`:
+- OncoLink: `neuro-cold`, `cold-caution`, `immune-care`, `immune-crowds`, `skin-cold`, `hair-cold`, `fatigue-snow`
+- National Cancer Institute: `neuro-snow`
+- CDC: `any-extreme-cold`, `any-very-cold`, `any-cold`, `base-layers`, `base-tell`, `immune-wet`, `cold-wind`
 
-**TODO-VERIFY (20)**: `any-extreme-cold`, `any-storm`, `any-very-cold`, `any-cold`, `any-wind`,
-`any-snow-ice`, `cold-stay`, `cold-wind`, `neuro-stay`, `neuro-ice`, `immune-cold`,
-`immune-wet`, `skin-wind`, `hair-wind`, `fatigue-ice`, `fatigue-cold`, `fatigue-fog`,
-`base-layers`, `base-tell`, `base-water`.
+Triggers (the temperatures, wind speeds and so on) are the app's own choices, not from any source.
+`cold-caution` cites a page last reviewed in 2005. A source supports the advice only, and no tip is
+reviewed by a clinician.
+
+**TODO-VERIFY (13)**: `any-storm`, `any-wind`, `any-snow-ice`, `cold-stay`, `neuro-stay`, `neuro-ice`,
+`immune-cold`, `skin-wind`, `hair-wind`, `fatigue-ice`, `fatigue-cold`, `fatigue-fog`, `base-water`.
+
+A printable review sheet for clinicians is in `docs/WinterWise-tip-review-sheet.pdf`
+(rebuild with `python3 scripts/review_sheet.py out.html`).
 
 Thresholds, wording and attributions must be reviewed by a clinician before any real-world use.

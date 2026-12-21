@@ -9,9 +9,9 @@ const brutal: Conditions = { tempC: -18, feelsC: -26, windKmh: 38, precipMm: 1.8
 describe("rules engine", () => {
   it("every rule is labelled and sourced honestly", () => {
     for (const r of RULES) {
-      expect(["OncoLink", "NCI", "Care team"]).toContain(r.source);
+      expect(["OncoLink", "NCI", "CDC", "Care team"]).toContain(r.source);
       expect(["TODO-VERIFY", "SOURCE-CHECKED"]).toContain(r.verify);
-      if (r.verify === "SOURCE-CHECKED") expect(r.sourceUrl).toMatch(/^https:\/\/www\.(oncolink\.org|cancer\.gov)\//);
+      if (r.verify === "SOURCE-CHECKED") expect(r.sourceUrl).toMatch(/^https:\/\/www\.(oncolink\.org|cancer\.gov|cdc\.gov)\//);
     }
   });
   it("mild weather is GO and extreme cold is STAY IN", () => {
