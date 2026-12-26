@@ -55,6 +55,8 @@ function terrainHeight(x: number, z: number): number {
 }
 
 // ---- GLSL -----------------------------------------------------------------
+// three.js colours are linear. Built-in materials convert them to sRGB on output; a custom shader has to
+// do it itself with <colorspace_fragment>, or the sky ends up darker than the fog it should blend into.
 const FLAKE_VERT = `
 attribute vec4 aRand;
 uniform float uTime, uBase, uPR, uFall, uIntensity, uSize;
@@ -85,6 +87,7 @@ void main(){
   float a = (1.0 - smoothstep(0.3, 1.0, d)) * vAlpha;
   if (a < 0.01) discard;
   gl_FragColor = vec4(uColor, a);
+  #include <colorspace_fragment>
 }`;
 const GLINT_VERT = `
 attribute float aSeed; uniform float uTime, uPR; varying float vTw;
@@ -103,9 +106,12 @@ void main(){
   float a = (1.0 - smoothstep(0.0, 1.0, d)) * vTw;
   if (a < 0.02) discard;
   gl_FragColor = vec4(uColor, a);
+  #include <colorspace_fragment>
 }`;
 const SKY_VERT = `varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 const SKY_FRAG = `
+#include <common>
+#include <dithering_pars_fragment>
 varying vec3 vDir; uniform vec3 uTop, uHorizon, uTint; uniform float uTintAmt;
 void main(){
   float h = normalize(vDir).y;
@@ -113,6 +119,8 @@ void main(){
   vec3 col = mix(uHorizon, uTop, pow(t, 0.7));
   col += uTint * exp(-abs(h) * 6.0) * uTintAmt;
   gl_FragColor = vec4(col, 1.0);
+  #include <colorspace_fragment>
+  #include <dithering_fragment>
 }`;
 const AURORA_VERT = `varying vec2 vUv; uniform float uTime;
 void main(){ vUv = uv; vec3 p = position; p.y += sin(p.x*0.12 + uTime*0.3)*3.0; p.z += sin(p.x*0.07 + uTime*0.2)*5.0;
@@ -121,7 +129,7 @@ const AURORA_FRAG = `varying vec2 vUv; uniform float uTime; uniform vec3 uA; uni
 void main(){
   float curtain = smoothstep(0.0,0.22,vUv.y) * (1.0 - smoothstep(0.3,1.0,vUv.y)) * smoothstep(0.0,0.18,vUv.x) * (1.0 - smoothstep(0.82,1.0,vUv.x));
   float bands = 0.55 + 0.45*sin(vUv.x*20.0 + uTime*0.6 + sin(vUv.x*5.0 + uTime*0.2)*2.0);
-  gl_FragColor = vec4(mix(uA, uB, vUv.y), curtain*bands*uI);
+  gl_FragColor = vec4(mix(uA, uB, vUv.y), curtain*bands*uI); // left unconverted on purpose: the deeper colour keeps GO / CAUTION / STAY IN readable in the glow
 }`;
 const MIST_VERT = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 const MIST_FRAG = `
@@ -138,6 +146,7 @@ void main(){
   float m = smoothstep(0.38, 0.85, f * 0.6 + g * 0.5);
   float vert = mix(0.5, 1.0, 1.0 - vUv.y);
   gl_FragColor = vec4(uColor, m * uAmt * vert * 0.45);
+  #include <colorspace_fragment>
 }`;
 
 // fine snow grain normal map, generated once
@@ -165,8 +174,8 @@ function makeGrainNormal(): CanvasTexture {
   return t;
 }
 
-const NIGHT = { top: new Color(0x040a14), horizon: new Color(0x16263c), hemiSky: new Color(0x7ea6d9), hemiGround: new Color(0x0b1626), hemiI: 0.85, dir: new Color(0xcfe0ff), dirI: 1.6, tintAmt: 0.3 };
-const DAY = { top: new Color(0x6d8cac), horizon: new Color(0xc3d3e1), hemiSky: new Color(0xdbe8f4), hemiGround: new Color(0x7e92a8), hemiI: 1.25, dir: new Color(0xfff2dc), dirI: 1.5, tintAmt: 0.12 };
+const NIGHT = { top: new Color(0x040a14), horizon: new Color(0x16263c), hemiSky: new Color(0x7ea6d9), hemiGround: new Color(0x0b1626), hemiI: 0.85, dir: new Color(0xcfe0ff), dirI: 1.6, tintAmt: 0.035 };
+const DAY = { top: new Color(0x6d8cac), horizon: new Color(0xc3d3e1), hemiSky: new Color(0xdbe8f4), hemiGround: new Color(0x7e92a8), hemiI: 1.25, dir: new Color(0xfff2dc), dirI: 1.5, tintAmt: 0.05 };
 const WHITEOUT = new Color(0xaab6c2);
 
 export default function Scene3D({ params, onFail }: { params: SceneParams; onFail: (r: SceneFailReason) => void }) {
@@ -234,8 +243,21 @@ export default function Scene3D({ params, onFail }: { params: SceneParams; onFai
       const hemi = new HemisphereLight(0x7ea6d9, 0x0b1626, 0.85);
       scene.add(hemi);
       const sun = new DirectionalLight(0xcfe0ff, 1.6);
-      sun.position.set(-40, 45, -55);
-      scene.add(sun);
+      // Low sun behind the trees, so their shadows fall toward the viewer. Nothing that casts a shadow moves
+      // (branch sway is tiny), so the shadow map is drawn once and reused instead of every frame.
+      sun.target.position.set(0, 0, -20);
+      sun.position.set(-40, 45, -75);
+      renderer.shadowMap.enabled = true;
+      sun.castShadow = true;
+      sun.shadow.mapSize.setScalar(small ? 1024 : 2048);
+      sun.shadow.camera.left = -60; sun.shadow.camera.right = 60;
+      sun.shadow.camera.top = 45; sun.shadow.camera.bottom = -45;
+      sun.shadow.camera.near = 1; sun.shadow.camera.far = 180;
+      sun.shadow.normalBias = 0.06;
+      sun.shadow.bias = -0.0005;
+      sun.shadow.autoUpdate = false;
+      sun.shadow.needsUpdate = true;
+      scene.add(sun, sun.target);
       const rim = new DirectionalLight(TINT.IDLE, 0.35);
       rim.position.set(10, 14, -60);
       scene.add(rim);
@@ -276,7 +298,9 @@ export default function Scene3D({ params, onFail }: { params: SceneParams; onFai
       const grain = makeGrainNormal();
       grain.anisotropy = 4;
       const terrainMat = new MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0, normalMap: grain, normalScale: new Vector2(0.55, 0.55) });
-      scene.add(new Mesh(terrainGeo, terrainMat));
+      const terrain = new Mesh(terrainGeo, terrainMat);
+      terrain.receiveShadow = true;
+      scene.add(terrain);
       await tick();
       if (cancelled) return abort();
 
@@ -327,7 +351,8 @@ export default function Scene3D({ params, onFail }: { params: SceneParams; onFai
         sap.push({ x, z, s: 0.22 + Math.random() * 0.22, r: Math.random() * 6 });
       }
       geos.forEach((geo, gi) => {
-        const list = [...groups[gi], ...sap.filter((_, i) => i % 3 === gi)];
+        // the camera starts at z = 16 and only walks forward, so trees behind it are never seen
+        const list = [...groups[gi], ...sap.filter((_, i) => i % 3 === gi)].filter((sp) => sp.z < 22);
         const mesh = new InstancedMesh(geo, treeMat, list.length);
         list.forEach((sp, i) => {
           dummy.position.set(sp.x, terrainHeight(sp.x, sp.z) - 0.05, sp.z);
@@ -338,6 +363,8 @@ export default function Scene3D({ params, onFail }: { params: SceneParams; onFai
           mesh.setMatrixAt(i, dummy.matrix);
         });
         mesh.frustumCulled = false;
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
         scene.add(mesh);
         treeMeshes.push(mesh);
       });
@@ -347,7 +374,7 @@ export default function Scene3D({ params, onFail }: { params: SceneParams; onFai
       // ---- sky (follows the camera): dome, stars, moon/sun, aurora ----
       const sky = new Group();
       const skyMat = new ShaderMaterial({
-        side: BackSide, depthWrite: false, fog: false,
+        side: BackSide, depthWrite: false, fog: false, dithering: true,
         uniforms: { uTop: { value: new Color() }, uHorizon: { value: new Color() }, uTint: { value: new Color(TINT.IDLE) }, uTintAmt: { value: 0.3 } },
         vertexShader: SKY_VERT, fragmentShader: SKY_FRAG,
       });
@@ -386,7 +413,7 @@ export default function Scene3D({ params, onFail }: { params: SceneParams; onFai
       moon.lookAt(0, 0, 0);
       sky.add(moon);
       const auroraMat = new ShaderMaterial({
-        transparent: true, depthWrite: false, blending: AdditiveBlending, side: DoubleSide, fog: false,
+        transparent: true, depthWrite: false, blending: AdditiveBlending, side: DoubleSide, forceSinglePass: true, fog: false,
         uniforms: { uTime: { value: 0 }, uA: { value: new Color(TINT.IDLE) }, uB: { value: new Color(0x6fe3c1) }, uI: { value: 0.5 } },
         vertexShader: AURORA_VERT, fragmentShader: AURORA_FRAG,
       });
@@ -505,6 +532,7 @@ export default function Scene3D({ params, onFail }: { params: SceneParams; onFai
         hemi.intensity = NIGHT.hemiI + (DAY.hemiI - NIGHT.hemiI) * dayMix;
         sun.color.copy(NIGHT.dir).lerp(DAY.dir, dayMix);
         sun.intensity = (NIGHT.dirI + (DAY.dirI - NIGHT.dirI) * dayMix) * (1 - whiteout * 0.5);
+        sun.shadow.intensity = 0.85 * (1 - whiteout); // heavy snow and fog scatter the light, so shadows fade
         rim.color.copy(tint);
         rim.intensity = 0.35 * (1 - dayMix * 0.5);
 
@@ -596,11 +624,14 @@ export default function Scene3D({ params, onFail }: { params: SceneParams; onFai
         if (!document.hidden && !reduce) { last = performance.now(); raf = requestAnimationFrame(frame); }
       };
       const onScroll = () => { if (reduce) redraw.current(); };
+      // phones can drop the graphics context; the one-off shadow map has to be drawn again afterwards
+      const onRestored = () => { sun.shadow.needsUpdate = true; if (reduce) redraw.current(); };
       window.addEventListener("resize", resize);
       window.addEventListener("pointermove", onPointer, { passive: true });
       window.addEventListener("pointerdown", onDown, { passive: true });
       window.addEventListener("scroll", onScroll, { passive: true });
       document.addEventListener("visibilitychange", onVis);
+      renderer.domElement.addEventListener("webglcontextrestored", onRestored);
       camera.updateProjectionMatrix();
 
       if (reduce) {
@@ -619,6 +650,8 @@ export default function Scene3D({ params, onFail }: { params: SceneParams; onFai
         window.removeEventListener("pointerdown", onDown);
         window.removeEventListener("scroll", onScroll);
         document.removeEventListener("visibilitychange", onVis);
+        renderer.domElement.removeEventListener("webglcontextrestored", onRestored);
+        sun.dispose();
         redraw.current = () => {};
         scene.traverse((obj) => {
           const m = obj as Mesh;
