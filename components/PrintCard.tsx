@@ -1,5 +1,5 @@
 import { SIDE_EFFECTS, type SideEffectId } from "@/lib/profile";
-import type { Tip } from "@/lib/rules";
+import { sourceLabel, sourcesOf, type Tip } from "@/lib/rules";
 
 /** Only visible when printing or saving as PDF. A one-page summary to bring to an appointment. */
 export default function PrintCard({
@@ -18,7 +18,7 @@ export default function PrintCard({
         {tips.map((t) => (
           <li key={t.id} className="mt-2">
             ☐ {t.text}
-            {t.sourceUrl && <span className="block text-sm">Source: {t.source}, {t.sourceTitle} ({t.sourceReviewed}) {t.sourceUrl}</span>}
+            {sourcesOf(t).map((s) => <span key={s.sourceUrl} className="block text-sm">Source: {sourceLabel(s)} {s.sourceUrl}</span>)}
           </li>
         ))}
       </ul>

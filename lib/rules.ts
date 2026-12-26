@@ -8,18 +8,23 @@ export type Severity = "info" | "caution" | "stay";
 type Metric = "feelsC" | "tempC" | "windKmh" | "precipMm" | "snow" | "freezingPrecip" | "fog" | "storm" | "isDay";
 interface Clause { metric: Metric; op: "<=" | ">=" | "<" | ">" | "is"; value: number | boolean }
 
+/** A public page a tip was compared with. `sourceReviewed` is the review date, or "published ..." if the page only shows that. */
+export interface SourceRef { source: string; sourceUrl?: string; sourceTitle?: string; sourceReviewed?: string }
+
 export interface Rule {
   id: string;
   sideEffect: SideEffectId | "any";
   condition: Clause[];
   severity: Severity;
   tip: string;
-  source: "OncoLink" | "NCI" | "CDC" | "Care team";
+  source: string;
   /** SOURCE-CHECKED: the wording was compared with the linked page. It is NOT clinician-reviewed. */
   verify: "TODO-VERIFY" | "SOURCE-CHECKED";
   sourceUrl?: string;
   sourceTitle?: string;
   sourceReviewed?: string;
+  /** Extra pages, when one page does not cover the whole tip. */
+  moreSources?: SourceRef[];
   note?: string;
 }
 
@@ -68,8 +73,17 @@ export interface Tip {
   sourceUrl?: string;
   sourceTitle?: string;
   sourceReviewed?: string;
+  moreSources?: SourceRef[];
 }
 export interface Evaluation { status: Status; tips: Tip[]; reason: string }
+
+export const sourcesOf = (t: SourceRef & { moreSources?: SourceRef[] }): SourceRef[] => (t.sourceUrl ? [t, ...(t.moreSources ?? [])] : []);
+
+export function sourceLabel(s: SourceRef): string {
+  const name = s.source === "NCI" ? "National Cancer Institute" : s.source;
+  const date = s.sourceReviewed ? ` (${s.sourceReviewed.startsWith("published") ? "" : "reviewed "}${s.sourceReviewed})` : "";
+  return `${name}, ${s.sourceTitle}${date}`;
+}
 
 const RANK: Record<Severity, number> = { stay: 0, caution: 1, info: 2 };
 const MAX_TIPS = 5;
@@ -99,7 +113,7 @@ export function evaluate(sideEffects: SideEffectId[], c: Conditions): Evaluation
     .slice(0, MAX_TIPS)
     .map((r) => ({
       id: r.id, text: r.tip, severity: r.severity, source: r.source, verify: r.verify,
-      sourceUrl: r.sourceUrl, sourceTitle: r.sourceTitle, sourceReviewed: r.sourceReviewed,
+      sourceUrl: r.sourceUrl, sourceTitle: r.sourceTitle, sourceReviewed: r.sourceReviewed, moreSources: r.moreSources,
     }));
   for (const f of FALLBACK_TIPS) if (tips.length < MIN_TIPS) tips.push(f);
 

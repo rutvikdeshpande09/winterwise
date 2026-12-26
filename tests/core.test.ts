@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RULES, bestHour, evaluate, explain, weekOutlook, type Conditions } from "../lib/rules";
+import { RULES, bestHour, evaluate, explain, weekOutlook, type Conditions, sourcesOf } from "../lib/rules";
 import { decodeShare, encodeShare, shareUrl, tokenFromLocation } from "../lib/share";
 import { fmtPrecip, fmtTemp, fmtTempAlt, fmtWind } from "../lib/units";
 
@@ -9,9 +9,14 @@ const brutal: Conditions = { tempC: -18, feelsC: -26, windKmh: 38, precipMm: 1.8
 describe("rules engine", () => {
   it("every rule is labelled and sourced honestly", () => {
     for (const r of RULES) {
-      expect(["OncoLink", "NCI", "CDC", "Care team"]).toContain(r.source);
+      expect(["OncoLink", "NCI", "CDC", "National Weather Service", "Memorial Sloan Kettering", "Wilmot Cancer Institute", "Northwestern Medicine", "Roswell Park", "Care team"]).toContain(r.source);
       expect(["TODO-VERIFY", "SOURCE-CHECKED"]).toContain(r.verify);
-      if (r.verify === "SOURCE-CHECKED") expect(r.sourceUrl).toMatch(/^https:\/\/www\.(oncolink\.org|cancer\.gov|cdc\.gov)\//);
+      const sources = sourcesOf(r);
+      expect(sources.length > 0).toBe(r.verify === "SOURCE-CHECKED");
+      for (const s of sources) {
+        expect(s.sourceUrl).toMatch(/^https:\/\/www\.(oncolink\.org|cancer\.gov|cdc\.gov|weather\.gov|mskcc\.org|urmc\.rochester\.edu|nm\.org|roswellpark\.org)\//);
+        expect(s.sourceTitle).toBeTruthy();
+      }
     }
   });
   it("mild weather is GO and extreme cold is STAY IN", () => {

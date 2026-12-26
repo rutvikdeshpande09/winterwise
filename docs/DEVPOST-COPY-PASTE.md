@@ -35,7 +35,7 @@ WinterWise turns your treatment side effects and the live local weather into a c
 - **Get your status.** A large **GO / CAUTION / STAY IN** badge is the first thing you see, with a word, an icon and a sentence, never colour alone. Behind it, a real-time 3D snowy forest tints green, amber or rose to match, and the snowfall, wind, fog, daylight and aurora follow the live forecast. Move the pointer to look around, scroll to walk through the snow, click for a gust.
 - **Scrub through time.** Drag a slider through the next 24 hours and the status, the scene and the checklist change with it. A 24-hour chart colours every hour by your status, a morning-to-night timeline summarizes the day, and a week-ahead view gives each day's status and best hour.
 - **Understand it.** A "Why this status?" panel lists exactly which rules fired and why, in plain words.
-- **Follow a short checklist.** Three to five general tips, most important first. Tips we have compared with an OncoLink, National Cancer Institute or CDC page link to it.
+- **Follow a short checklist.** Three to five general tips, most important first. Tips we have compared with a public page (OncoLink, NCI, CDC, the National Weather Service or a cancer center) link to it.
 - **Find the best hour.** We score each hour from 8am to 6pm and suggest the gentlest window.
 - **Keep a caregiver in the loop.** One tap makes a read-only link with only the status and the checklist. No health details, no location.
 - **Bring it to an appointment.** Print or save a one-page plan as a PDF.
@@ -51,7 +51,7 @@ WinterWise turns your treatment side effects and the live local weather into a c
 - **Tested and hardened.** A Vitest suite covers the rules engine, the week outlook, the share-link round trip and unit conversion. The share link is strictly validated, and every page sends security headers.
 
 ## Challenges we ran into
-- **Saying something useful without giving medical advice.** We kept tips general and conservative, labelled the app "Not medical advice", and marked each tip as either compared with an OncoLink, National Cancer Institute or CDC page or still needing verification, instead of presenting anything as fact. We removed tips we could not support.
+- **Saying something useful without giving medical advice.** We kept tips general and conservative, labelled the app "Not medical advice", and marked each tip as either compared with a public page it links to or still needing verification, instead of presenting anything as fact. We removed tips we could not support.
 - **Sharing without leaking.** A caregiver link must not reveal a diagnosis, so tips use neutral action language and the link holds only the status, checklist and time. Our first version put it in the URL fragment and some apps dropped it, so we moved it to a query string and re-tested.
 - **Real 3D without hurting readability or speed.** Realistic trees, snow and sky had to stay readable behind text and fast on phones. We darken the glass and scene on scroll, build the scene in stages, compile shaders asynchronously, cap the frame rate and use a lighter scene on phones.
 - **Designing for tired, cold-numb and low-vision users.** That meant big type and targets, calm motion, and a status readable at a glance.
@@ -62,14 +62,14 @@ WinterWise turns your treatment side effects and the live local weather into a c
 - In local Lighthouse runs on a production build: desktop Performance 100; mobile Performance 97 to 98; Accessibility, Best Practices and SEO 100.
 
 ## Review
-Bhavesh Adivi, CTO of CodeTheCure, looked over the first 28 tips and agreed to be named. He suggested two more tips, which we added and marked unverified. He also found two cut-offs too mild (the "tell someone where you are going" and "bring a warm drink" tips), and we lowered both to freezing. This was a wording and threshold review, not a clinical one, and the app says so.
+Bhavesh Adivi, CTO of CodeTheCure, looked over the first 28 tips and agreed to be named. He suggested two more tips, which we added. We later found public pages supporting one of them; the other is still marked unverified. He also found two cut-offs too mild (the "tell someone where you are going" and "bring a warm drink" tips), and we lowered both to freezing. This was a wording and threshold review, not a clinical one, and the app says so.
 
 ## What we learned
 Good health-adjacent software is mostly restraint: saying less, saying it clearly, being honest about what is unverified, and keeping a person's data on their own device.
 
 ## What's next for WinterWise
 - Have an oncology clinician or nurse review every rule, threshold and source.
-- Source-check the 15 remaining tips, including the hydration and skin-check tips our reviewer suggested.
+- Find sources for the 5 remaining tips, including the hydration tip our reviewer suggested, or remove them.
 - Let care teams supply their own rule sets for specific treatments.
 - Add reminders before the best hour of the day.
 - Add more languages.
@@ -110,7 +110,7 @@ A real-time 3D snowy forest, built from code with no external assets, reacts to 
 
 Privacy is built in: no accounts, no database. Everything stays in the browser, and the only outside requests go to Open-Meteo.
 
-Every rule lives in one JSON file so a clinician can review it. Fifteen of 30 tips are compared with the OncoLink, NCI or CDC page they cite; the rest are marked for verification. WinterWise is a support tool, not medical advice.
+Every rule lives in one JSON file so a clinician can review it. Twenty-five of 30 tips are compared with the public pages they cite; the rest are marked for verification. WinterWise is a support tool, not medical advice.
 ```
 
 ---

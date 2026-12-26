@@ -29,10 +29,13 @@
       }
     ],
     "severity": "stay",
-    "tip": "Thunderstorms are around. Stay inside until they pass.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY",
-    "note": "General safety wording, not yet checked against a source."
+    "tip": "Thunderstorms are around. Stay inside until 30 minutes after the last thunder.",
+    "source": "National Weather Service",
+    "verify": "SOURCE-CHECKED",
+    "note": "NWS says to go indoors when you hear thunder and to wait 30 minutes after the last thunder before going back out.",
+    "sourceUrl": "https://www.weather.gov/safety/lightning-safety-overview",
+    "sourceTitle": "Overview: Lightning Safety",
+    "sourceReviewed": "published Jul 11, 2024"
   },
   {
     "id": "any-very-cold",
@@ -83,10 +86,10 @@
       }
     ],
     "severity": "caution",
-    "tip": "It is very windy. Wind makes cold feel sharper and can be unsteady to walk in, so keep trips short.",
+    "tip": "It is very windy. Wind makes cold feel sharper, so keep trips short and cover exposed skin.",
     "source": "Care team",
     "verify": "TODO-VERIFY",
-    "note": "General safety wording, not yet checked against a source."
+    "note": "Reworded Dec 25, 2026 to match pages we found: NWS on wind chill and covering skin, CDC on brief trips in extreme cold. Not yet marked as checked. The wind trigger is ours."
   },
   {
     "id": "any-snow-ice",
@@ -100,9 +103,12 @@
     ],
     "severity": "caution",
     "tip": "Freezing rain means icy ground. Wait for the ice to clear or use a safe, treated path.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY",
-    "note": "General safety wording, not yet checked against a source."
+    "source": "CDC",
+    "verify": "SOURCE-CHECKED",
+    "note": "CDC calls walking on ice extremely dangerous. The treated-path wording and the freezing-rain trigger are ours.",
+    "sourceUrl": "https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html",
+    "sourceTitle": "Safety Guidelines: During & After a Winter Storm",
+    "sourceReviewed": "Aug 25, 2026"
   },
   {
     "id": "cold-stay",
@@ -116,9 +122,12 @@
     ],
     "severity": "stay",
     "tip": "Very cold air can be painful. Staying in is the gentlest choice today.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY",
-    "note": "General safety wording, not yet checked against a source."
+    "source": "CDC",
+    "verify": "SOURCE-CHECKED",
+    "note": "CDC says to try to stay indoors in extreme cold. That very cold air can be painful is our wording. The trigger is ours.",
+    "sourceUrl": "https://www.cdc.gov/winter-weather/prevention/index.html",
+    "sourceTitle": "Preventing Hypothermia",
+    "sourceReviewed": "Aug 25, 2026"
   },
   {
     "id": "cold-caution",
@@ -170,9 +179,20 @@
     ],
     "severity": "stay",
     "tip": "Numb hands and feet can lose heat without you noticing. It is safest to stay in today.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY",
-    "note": "General safety wording, not yet checked against a source."
+    "source": "Wilmot Cancer Institute",
+    "verify": "SOURCE-CHECKED",
+    "note": "Wilmot says neuropathy can make cold hard to feel and raise frostbite risk. CDC says to try to stay indoors in extreme cold. The trigger is ours.",
+    "sourceUrl": "https://www.urmc.rochester.edu/news/publications/health-matters/cold-weather-care-for-people-with-cancer",
+    "sourceTitle": "Caring for Cancer Patients in Cold Weather",
+    "sourceReviewed": "published Feb 3, 2026",
+    "moreSources": [
+      {
+        "source": "CDC",
+        "sourceUrl": "https://www.cdc.gov/winter-weather/prevention/index.html",
+        "sourceTitle": "Preventing Hypothermia",
+        "sourceReviewed": "Aug 25, 2026"
+      }
+    ]
   },
   {
     "id": "neuro-cold",
@@ -224,9 +244,12 @@
     ],
     "severity": "stay",
     "tip": "Ice is a high fall risk when feeling is reduced. Please stay in until it clears.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY",
-    "note": "Our heuristic."
+    "source": "Northwestern Medicine",
+    "verify": "SOURCE-CHECKED",
+    "note": "Northwestern says numb feet raise the risk of falling, especially on ice. Advising people to stay in is our choice.",
+    "sourceUrl": "https://www.nm.org/healthbeat/healthy-tips/how-does-winter-affect-people-undergoing-cancer-treatment",
+    "sourceTitle": "How Does Winter Affect People Undergoing Cancer Treatment?",
+    "sourceReviewed": "published Feb 2023"
   },
   {
     "id": "immune-cold",
@@ -313,9 +336,19 @@
     ],
     "severity": "caution",
     "tip": "Cover your face and hands in the wind, and moisturize when you come in.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY",
-    "note": "'Wind dries skin' and lip balm were NOT found on the OncoLink page; removed."
+    "source": "National Weather Service",
+    "verify": "SOURCE-CHECKED",
+    "note": "NWS says to cover exposed skin. NCI says to moisturize during treatment. The wind trigger is ours.",
+    "sourceUrl": "https://www.weather.gov/safety/cold-during",
+    "sourceTitle": "During Extreme Cold",
+    "moreSources": [
+      {
+        "source": "NCI",
+        "sourceUrl": "https://www.cancer.gov/about-cancer/treatment/side-effects/skin-nail-changes",
+        "sourceTitle": "Skin and Nail Changes during Cancer Treatment",
+        "sourceReviewed": "Dec 29, 2022"
+      }
+    ]
   },
   {
     "id": "hair-cold",
@@ -347,10 +380,10 @@
       }
     ],
     "severity": "info",
-    "tip": "Choose a snug hat or scarf that will not blow off.",
+    "tip": "Wear a warm hat that covers your ears.",
     "source": "Care team",
     "verify": "TODO-VERIFY",
-    "note": "General safety wording, not yet checked against a source."
+    "note": "Reworded Dec 25, 2026 to match a Wilmot Cancer Institute page on cold weather. Not yet marked as checked. The wind trigger is ours."
   },
   {
     "id": "fatigue-snow",
@@ -383,9 +416,12 @@
     ],
     "severity": "stay",
     "tip": "Icy ground and dizziness are a risky mix. Please stay in until it clears.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY",
-    "note": "General safety wording, not yet checked against a source."
+    "source": "Memorial Sloan Kettering",
+    "verify": "SOURCE-CHECKED",
+    "note": "MSK lists dizziness and fatigue among treatment effects that raise fall risk, and warns about snow and ice. Advising people to stay in is our choice.",
+    "sourceUrl": "https://www.mskcc.org/blog/winter-coming-how-people-cancer-can-prevent-slips-and-falls",
+    "sourceTitle": "Winter Is Coming: How People with Cancer Can Prevent Slips and Falls",
+    "sourceReviewed": "published Dec 18, 2019"
   },
   {
     "id": "fatigue-cold",
@@ -399,9 +435,12 @@
     ],
     "severity": "caution",
     "tip": "If you feel dizzy or lightheaded, stop and sit down, and tell your care team.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY",
-    "note": "Not confirmed on the Managing Fatigue page."
+    "source": "Memorial Sloan Kettering",
+    "verify": "SOURCE-CHECKED",
+    "note": "MSK says to sit down if weak or dizzy and tell the care team. It is general treatment advice, not about cold. The cold trigger is ours.",
+    "sourceUrl": "https://www.mskcc.org/news/unexpected-side-effects-cancer-treatment",
+    "sourceTitle": "The Unexpected Side Effects of Cancer Treatment",
+    "sourceReviewed": "published Dec 19, 2017"
   },
   {
     "id": "fatigue-fog",
@@ -469,9 +508,19 @@
     ],
     "severity": "info",
     "tip": "Bring a warm drink and keep your phone charged.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY",
-    "note": "General safety wording, not yet checked against a source. Trigger lowered from 59°F to 32°F (0°C) after reviewer feedback that 59°F was too mild."
+    "source": "National Weather Service",
+    "verify": "SOURCE-CHECKED",
+    "note": "One NWS page suggests warm drinks in the cold; the other says to carry a charged phone. The 32°F (0°C) trigger is ours, lowered from 59°F after reviewer feedback.",
+    "sourceUrl": "https://www.weather.gov/safety/cold-during",
+    "sourceTitle": "During Extreme Cold",
+    "moreSources": [
+      {
+        "source": "National Weather Service",
+        "sourceUrl": "https://www.weather.gov/dlh/extremecold",
+        "sourceTitle": "Stay Safe in the Extreme Cold",
+        "sourceReviewed": "published Feb 8, 2022"
+      }
+    ]
   },
   {
     "id": "immune-crowds",
@@ -520,8 +569,19 @@
     ],
     "severity": "info",
     "tip": "Cold, dry air can crack skin. If you see a crack, redness or swelling, tell your care team.",
-    "source": "Care team",
-    "verify": "TODO-VERIFY",
-    "note": "Suggested by reviewer Bhavesh Adivi (CTO of CodeTheCure, not a clinician). General wording, not yet checked against a source."
+    "source": "Roswell Park",
+    "verify": "SOURCE-CHECKED",
+    "note": "Suggested by reviewer Bhavesh Adivi (CTO of CodeTheCure, not a clinician). Roswell Park says cold, dry air cracks skin and raises infection risk. OncoLink says to report skin or nail changes; its redness and swelling warning is about nails. The trigger is ours.",
+    "sourceUrl": "https://www.roswellpark.org/cancertalk/202401/winter-health-tips-how-skin-care-food-safety-help-prevent-infection",
+    "sourceTitle": "Winter health tips: How skin care and food safety help to prevent infection",
+    "sourceReviewed": "published Jan 11, 2024",
+    "moreSources": [
+      {
+        "source": "OncoLink",
+        "sourceUrl": "https://www.oncolink.org/cancer-treatment/cancer-medications/side-effects/nail-and-skin-care",
+        "sourceTitle": "Nail and Skin Care",
+        "sourceReviewed": "Feb 10, 2026"
+      }
+    ]
   }
 ]

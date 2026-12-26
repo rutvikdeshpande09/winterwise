@@ -1,5 +1,5 @@
 "use client";
-import type { Tip } from "@/lib/rules";
+import { sourceLabel, sourcesOf, type Tip } from "@/lib/rules";
 import { useLocalStorage } from "@/lib/storage";
 
 const EMPTY: Record<string, boolean> = {};
@@ -21,14 +21,14 @@ export default function Checklist({ tips, dayKey }: { tips: Tip[]; dayKey: strin
               />
               <span className={done[t.id] ? "text-frost-300 line-through" : ""}>{t.text}</span>
             </label>
-            {t.sourceUrl && (
-              <p className="mt-2 pl-10 text-base text-frost-300">
+            {sourcesOf(t).map((s) => (
+              <p key={s.sourceUrl} className="mt-2 pl-10 text-base text-frost-300">
                 Source:{" "}
-                <a className="text-ice underline underline-offset-2" href={t.sourceUrl} target="_blank" rel="noopener noreferrer">
-                  {t.source === "NCI" ? "National Cancer Institute" : t.source}, {t.sourceTitle} (reviewed {t.sourceReviewed})
+                <a className="text-ice underline underline-offset-2" href={s.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  {sourceLabel(s)}
                 </a>
               </p>
-            )}
+            ))}
           </li>
         ))}
       </ul>

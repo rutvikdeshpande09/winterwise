@@ -15,7 +15,10 @@ SEV = {"stay":("STAY IN","#b3261e"),"caution":("CAUTION","#8a5a00"),"info":("Inf
 NAME = {"NCI":"National Cancer Institute","CDC":"CDC","OncoLink":"OncoLink"}
 def src(r):
     if r['verify'] != "SOURCE-CHECKED": return "Not yet checked against a source"
-    return f"Compared with: {r.get('sourceTitle','')} ({NAME.get(r['source'], r['source'])}, reviewed {r.get('sourceReviewed','')})"
+    def one(s):
+        d = s.get('sourceReviewed', '')
+        return f"{s.get('sourceTitle','')} ({NAME.get(s['source'], s['source'])}{', ' + ('' if d.startswith('published') else 'reviewed ') + d if d else ''})"
+    return "Compared with: " + "; ".join(one(s) for s in [r, *r.get('moreSources', [])])
 rows = []; n = 0
 for g in ORDER:
     for r in [x for x in rules if x['sideEffect'] == g]:
@@ -30,9 +33,9 @@ body{{font-family:-apple-system,Helvetica,Arial,sans-serif;color:#111;font-size:
 h1{{font-size:26px;margin:0 0 4px}} h2{{font-size:16px;margin:18px 0 6px}} .lead{{font-size:14px}}
 .box{{border:1.5px solid #333;border-radius:8px;padding:10px 14px;margin:10px 0}}
 table{{border-collapse:collapse;width:100%}} th{{background:#e8eef3;text-align:left;font-size:11px}}
-td,th{{border:1px solid #9aa;padding:5px 6px;vertical-align:top}} tr{{page-break-inside:avoid}}
+td,th{{border:1px solid #9aa;padding:3px 6px;vertical-align:top}} tr{{page-break-inside:avoid}}
 .n{{width:22px;text-align:center}} .src{{color:#555;font-size:10px;margin-top:3px}} .rv{{width:190px;font-size:11px}}
-.ln{{border-bottom:1px solid #999;height:15px}} .pb{{page-break-before:always}} li{{margin:3px 0}}
+.ln{{border-bottom:1px solid #999;height:13px}} .pb{{page-break-before:always}} li{{margin:3px 0}}
 </style></head><body>
 <h1>WinterWise: tip review sheet</h1>
 <p class=lead>A free web app that helps people in cancer treatment decide whether it is a good day to go outside in winter. We would value a short look from someone who works in oncology.</p>
@@ -44,7 +47,7 @@ td,th{{border:1px solid #9aa;padding:5px 6px;vertical-align:top}} tr{{page-break
 <li>A caregiver can be sent a read-only link that shows only the result and the checklist. Nothing about the person’s health is stored on a server.</li></ul>
 <h2>Please know</h2><ul>
 <li>The app says clearly that it is <b>not medical advice</b> and tells people to contact their care team. It has <b>not</b> been reviewed by a clinician yet. That is why we are asking.</li>
-<li>Of the {T} tips, {checked} were compared with a public OncoLink, National Cancer Institute or CDC page (shown under the tip). The other {T-checked} are general advice we have not yet matched to a source.</li>
+<li>Of the {T} tips, {checked} were compared with a public page from a cancer center, OncoLink, the National Cancer Institute, CDC or the National Weather Service (shown under the tip). The other {T-checked} are general advice we have not yet fully matched to a source.</li>
 <li>Temperatures are “feels like” values from the forecast, shown in °F with °C in brackets.</li>
 <li>Demo: https://winterwise2026.vercel.app &nbsp;·&nbsp; Code and rules: https://github.com/rutvikdeshpande09/winterwise</li></ul>
 <div class=pb></div><h2>The tips</h2>
