@@ -4,7 +4,17 @@ import { describePlace, searchCities, type GeoResult, type Place } from "@/lib/l
 
 type Geo = "idle" | "asking" | "denied";
 
-export default function LocationPicker({ onPick, onBack }: { onPick: (p: Place) => void; onBack?: () => void }) {
+export default function LocationPicker({
+  onPick,
+  onBack,
+  keepName,
+  onKeep,
+}: {
+  onPick: (p: Place) => void;
+  onBack?: () => void;
+  keepName?: string;
+  onKeep?: () => void;
+}) {
   const [geo, setGeo] = useState<Geo>("idle");
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<GeoResult[]>([]);
@@ -56,9 +66,14 @@ export default function LocationPicker({ onPick, onBack }: { onPick: (p: Place) 
         We check the live weather for this spot. Your location is used only to fetch the forecast.
       </p>
 
-      <button type="button" className="btn mt-8" onClick={useMyLocation} disabled={geo === "asking"}>
-        {geo === "asking" ? "Finding you…" : "Use my location"}
-      </button>
+      <div className="mt-8 flex flex-wrap gap-3">
+        {onKeep && (
+          <button type="button" className="btn btn-ghost" onClick={onKeep}>Keep {keepName ?? "my place"}</button>
+        )}
+        <button type="button" className="btn" onClick={useMyLocation} disabled={geo === "asking"}>
+          {geo === "asking" ? "Finding you…" : "Use my location"}
+        </button>
+      </div>
       {geo === "denied" && (
         <p role="status" className="mt-4 text-caution">
           We could not get your location. Search for your city below instead.

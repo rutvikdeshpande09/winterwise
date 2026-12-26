@@ -27,7 +27,7 @@ import { hourName } from "@/lib/time";
 import { describeCode, fetchWeather, snowAmount, type Weather } from "@/lib/weather";
 import { fmtTemp, fmtWind, useUnits } from "@/lib/units";
 import UnitToggle from "@/components/UnitToggle";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 const IDLE_SCENE: SceneParams = { status: "IDLE", windKmh: 6, snow: 0.35, fog: false, feelsC: -5, isDay: false };
 
@@ -37,6 +37,17 @@ function hudLine(place: Place, when: string, c: Conditions, u: "F" | "C") {
   const lat = `${Math.abs(place.latitude).toFixed(2)}°${place.latitude >= 0 ? "N" : "S"}`;
   const lon = `${Math.abs(place.longitude).toFixed(2)}°${place.longitude >= 0 ? "E" : "W"}`;
   return `${lat} ${lon} · ${when.toUpperCase()} · FEELS ${fmtTemp(c.feelsC, u)} · WIND ${fmtWind(c.windKmh, u).toUpperCase()}`;
+}
+
+type View = "welcome" | "location" | "plan";
+
+function subscribeHash(cb: () => void) {
+  window.addEventListener("hashchange", cb);
+  window.addEventListener("popstate", cb);
+  return () => {
+    window.removeEventListener("hashchange", cb);
+    window.removeEventListener("popstate", cb);
+  };
 }
 
 export default function Home() {
@@ -49,7 +60,35 @@ export default function Home() {
   const [hourIdx, setHourIdx] = useState(0);
   const [units] = useUnits();
   const [scene3d, setScene3d] = useLocalStorage<boolean>("winterwise.scene3d", true);
-  const [editing, setEditing] = useState(false);
+  // Which screen we are on lives in the URL hash, so the browser Back and Forward buttons work.
+  const hash = useSyncExternalStore(subscribeHash, () => window.location.hash, () => "");
+  const wanted = hash.startsWith("#/") ? hash.slice(2) : "";
+  const defaultView: View = !profile.onboarded ? "welcome" : !place ? "location" : "plan";
+  const view: View =
+    wanted === "welcome" ? "welcome"
+    : wanted === "location" && profile.onboarded ? "location"
+    : wanted === "plan" && profile.onboarded && place ? "plan"
+    : defaultView;
+  const go = (v: View) => {
+    // Mark the page we are leaving, so the browser Back button returns to this same screen.
+    if (!window.location.hash) window.history.replaceState(window.history.state, "", `#/${view}`);
+    window.location.hash = `#/${v}`;
+  };
+
+  useEffect(() => {
+    // A returning visitor opens straight on their plan. Give them two earlier steps to go back to.
+    if (window.location.hash) return;
+    try {
+      const prof = JSON.parse(window.localStorage.getItem("winterwise.profile") ?? "null");
+      if (prof?.onboarded && window.localStorage.getItem("winterwise.place")) {
+        window.history.replaceState(window.history.state, "", "#/welcome");
+        window.location.hash = "#/location";
+        window.location.hash = "#/plan";
+      }
+    } catch {}
+  }, []);
+
+  useEffect(() => { window.scrollTo(0, 0); }, [view]);
 
   useEffect(() => {
     if (!place) return;
@@ -110,8 +149,8 @@ export default function Home() {
     [cond, plan],
   );
 
-  const save = (sideEffects: SideEffectId[]) => { setProfile({ sideEffects, onboarded: true }); setEditing(false); };
-  const showDashboard = profile.onboarded && place && !editing;
+  const save = (sideEffects: SideEffectId[]) => { setProfile({ sideEffects, onboarded: true }); go(place ? "plan" : "location"); };
+  const showDashboard = view === "plan" && place;
   const when = weather ? hourName(weather.hourly[idx].time, idx, todayKey) : "";
 
   return (
@@ -122,7 +161,7 @@ export default function Home() {
           <p className="inline-block rounded-full bg-night-950/70 px-4 py-1 font-display text-xl font-semibold text-ice">WinterWise</p>
           <div className="flex flex-wrap items-center gap-2">
             {showDashboard && (
-              <button type="button" className="btn btn-ghost !min-h-[2.75rem] !px-4 !text-base" onClick={() => setEditing(true)}>Edit side effects</button>
+              <button type="button" className="btn btn-ghost !min-h-[2.75rem] !px-4 !text-base" onClick={() => go("welcome")}>Edit side effects</button>
             )}
             <UnitToggle />
             <button type="button" aria-label="3D scene" aria-pressed={scene3d} onClick={() => setScene3d(!scene3d)} className="btn btn-ghost !min-h-[2.75rem] !px-4 !text-base">
@@ -132,20 +171,25 @@ export default function Home() {
           </div>
         </header>
 
-        {profile.onboarded && editing ? (
-          <div id="start" className="grid min-h-[70svh] items-center">
-            <Onboarding initial={profile.sideEffects} onDone={save} onBack={() => setEditing(false)} />
-          </div>
-        ) : !profile.onboarded ? (
+        {view === "welcome" ? (
           <div className="grid gap-16">
             <Landing />
             <div id="start" className="scroll-mt-8">
-              <Onboarding initial={profile.sideEffects} onDone={save} />
+              <Onboarding
+                initial={profile.sideEffects}
+                onDone={save}
+                onBack={profile.onboarded ? () => go(place ? "plan" : "location") : undefined}
+              />
             </div>
           </div>
-        ) : !place ? (
+        ) : view === "location" ? (
           <div className="grid min-h-[70svh] items-end lg:items-center lg:justify-start">
-            <LocationPicker onPick={setPlace} onBack={() => setEditing(true)} />
+            <LocationPicker
+              onPick={(p) => { setPlace(p); setLive(null); go("plan"); }}
+              onBack={() => go("welcome")}
+              keepName={place?.name}
+              onKeep={place ? () => go("plan") : undefined}
+            />
           </div>
         ) : null}
 
@@ -154,7 +198,7 @@ export default function Home() {
             <section className="flex min-h-[78svh] flex-col justify-end gap-5 lg:max-w-lg lg:justify-center">
               <div className="flex items-center justify-between gap-4">
                 <p className="rounded-full bg-night-950/70 px-4 py-1 text-frost-50">{place.name}</p>
-                <button className="btn btn-ghost" onClick={() => { setPlace(null); setLive(null); }}>Change place</button>
+                <button className="btn btn-ghost" onClick={() => go("location")}>Change place</button>
               </div>
               {wxError && !weather && (
                 <div role="alert" className="glass p-6">
