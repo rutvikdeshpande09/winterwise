@@ -5,9 +5,11 @@ import { SIDE_EFFECTS, type SideEffectId } from "@/lib/profile";
 export default function Onboarding({
   initial,
   onDone,
+  onBack,
 }: {
   initial: SideEffectId[];
   onDone: (s: SideEffectId[]) => void;
+  onBack?: () => void;
 }) {
   const [picked, setPicked] = useState<SideEffectId[]>(initial);
   const toggle = (id: SideEffectId) =>
@@ -56,6 +58,7 @@ export default function Onboarding({
         </fieldset>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <button type="submit" className="btn">Build my winter plan</button>
+          {onBack && <button type="button" className="btn btn-ghost" onClick={onBack}>Back</button>}
           <span className="text-base text-frost-300">
             {picked.length === 0 ? "None ticked is fine too." : `${picked.length} selected`}
           </span>

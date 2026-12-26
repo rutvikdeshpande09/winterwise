@@ -49,6 +49,7 @@ export default function Home() {
   const [hourIdx, setHourIdx] = useState(0);
   const [units] = useUnits();
   const [scene3d, setScene3d] = useLocalStorage<boolean>("winterwise.scene3d", true);
+  const [editing, setEditing] = useState(false);
 
   useEffect(() => {
     if (!place) return;
@@ -109,8 +110,8 @@ export default function Home() {
     [cond, plan],
   );
 
-  const save = (sideEffects: SideEffectId[]) => setProfile({ sideEffects, onboarded: true });
-  const showDashboard = profile.onboarded && place;
+  const save = (sideEffects: SideEffectId[]) => { setProfile({ sideEffects, onboarded: true }); setEditing(false); };
+  const showDashboard = profile.onboarded && place && !editing;
   const when = weather ? hourName(weather.hourly[idx].time, idx, todayKey) : "";
 
   return (
@@ -120,6 +121,9 @@ export default function Home() {
         <header className="flex flex-wrap items-center justify-between gap-3">
           <p className="inline-block rounded-full bg-night-950/70 px-4 py-1 font-display text-xl font-semibold text-ice">WinterWise</p>
           <div className="flex flex-wrap items-center gap-2">
+            {showDashboard && (
+              <button type="button" className="btn btn-ghost !min-h-[2.75rem] !px-4 !text-base" onClick={() => setEditing(true)}>Edit side effects</button>
+            )}
             <UnitToggle />
             <button type="button" aria-label="3D scene" aria-pressed={scene3d} onClick={() => setScene3d(!scene3d)} className="btn btn-ghost !min-h-[2.75rem] !px-4 !text-base">
               {scene3d ? "3D: on" : "3D: off"}
@@ -128,7 +132,11 @@ export default function Home() {
           </div>
         </header>
 
-        {!profile.onboarded ? (
+        {profile.onboarded && editing ? (
+          <div id="start" className="grid min-h-[70svh] items-center">
+            <Onboarding initial={profile.sideEffects} onDone={save} onBack={() => setEditing(false)} />
+          </div>
+        ) : !profile.onboarded ? (
           <div className="grid gap-16">
             <Landing />
             <div id="start" className="scroll-mt-8">
@@ -137,7 +145,7 @@ export default function Home() {
           </div>
         ) : !place ? (
           <div className="grid min-h-[70svh] items-end lg:items-center lg:justify-start">
-            <LocationPicker onPick={setPlace} />
+            <LocationPicker onPick={setPlace} onBack={() => setEditing(true)} />
           </div>
         ) : null}
 

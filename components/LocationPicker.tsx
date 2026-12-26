@@ -4,7 +4,7 @@ import { describePlace, searchCities, type GeoResult, type Place } from "@/lib/l
 
 type Geo = "idle" | "asking" | "denied";
 
-export default function LocationPicker({ onPick }: { onPick: (p: Place) => void }) {
+export default function LocationPicker({ onPick, onBack }: { onPick: (p: Place) => void; onBack?: () => void }) {
   const [geo, setGeo] = useState<Geo>("idle");
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<GeoResult[]>([]);
@@ -95,6 +95,7 @@ export default function LocationPicker({ onPick }: { onPick: (p: Place) => void 
           </ul>
         )}
       </div>
+      {onBack && <button type="button" className="btn btn-ghost mt-8" onClick={onBack}>Back to side effects</button>}
     </section>
   );
 }
