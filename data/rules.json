@@ -503,10 +503,10 @@
       }
     ],
     "severity": "info",
-    "tip": "Winter air is dry. Keep sipping water through the day, even if you do not feel thirsty.",
+    "tip": "Winter air is dry. Sip water through the day, unless your care team has asked you to limit fluids.",
     "source": "Care team",
     "verify": "TODO-VERIFY",
-    "note": "Suggested by reviewer Bhavesh Adivi (CTO of CodeTheCure, not a clinician). General wording, not yet checked against a source."
+    "note": "Suggested by reviewer Bhavesh Adivi (CTO of CodeTheCure, not a clinician). Fluid-limit wording added Dec 25, 2026, because some patients are told to drink less. Not yet checked against a source."
   },
   {
     "id": "immune-skin-check",
