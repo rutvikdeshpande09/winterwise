@@ -28,7 +28,7 @@ Limit **3:00**. Aim for **2:50**. Voice-over, no music with lyrics. About 330 sp
 | 1:50-2:15 | Checklist. Click one source link. Go back and open "Why this status?" | "A short checklist, most important first. Tips link to the public page they were compared with. And Why this status shows exactly which rules fired. Nothing is hidden." |
 | 2:15-2:30 | Timeline, week ahead, then the unit button to switch °F to °C | "A morning-to-night timeline and a week ahead, in Fahrenheit or Celsius." |
 | 2:30-2:42 | Press the share button, paste the link into tab 2, show the read-only page. Then press Print and show the one-page plan | "A caregiver gets a read-only link with only the status and checklist. No health details, no location. And you can print the plan for your care team." |
-| 2:42-3:00 | Tab 3, `data/rules.json` on GitHub, scroll slowly. End on the WinterWise name and the URL | "Every rule is plain data a clinician can review. Fifteen of thirty tips are source-checked, the rest are marked for review, and it is not medical advice. WinterWise: a calmer winter, built around you." |
+| 2:42-3:00 | Tab 3, `data/rules.json` on GitHub, scroll slowly. End on the WinterWise name and the URL | "Every rule is plain data a clinician can review. Twenty-five of thirty tips are source-checked, the rest are marked for review, and it is not medical advice. WinterWise: a calmer winter, built around you." |
 
 ## What each judging box wants to see (35% + 30% + 20% + 15%)
 

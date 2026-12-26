@@ -83,8 +83,8 @@ Trees are built in code (`components/treeGeometry.ts`): a trunk plus rings of dr
 branches, with snow on upward-facing surfaces, swaying in a vertex shader. Phones get a lighter scene.
 A 3D on/off switch and an optional Web Audio wind sound are in the header.
 
-Measured with Lighthouse on a local production build with a real GPU: desktop Performance 100;
-mobile Performance 97 to 98; Accessibility, Best Practices and SEO 100.
+Measured with Lighthouse on a local production build with a real GPU: desktop and mobile Performance 100,
+Accessibility, Best Practices and SEO 100 (landing page, Dec 26 2026 run).
 
 ## Editing the tips
 

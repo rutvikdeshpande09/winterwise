@@ -59,7 +59,7 @@ WinterWise turns your treatment side effects and the live local weather into a c
 ## Accomplishments that we're proud of
 - A deployed prototype with live data, an interactive 3D scene driven by real conditions, and a read-only caregiver view.
 - A rules engine a clinician can actually review, because it is one JSON file, and it can explain every answer.
-- In local Lighthouse runs on a production build: desktop Performance 100; mobile Performance 97 to 98; Accessibility, Best Practices and SEO 100.
+- In local Lighthouse runs on a production build: Performance 100 on desktop and mobile; Accessibility, Best Practices and SEO 100.
 
 ## Review
 Bhavesh Adivi, CTO of CodeTheCure, looked over the first 28 tips and agreed to be named. He suggested two more tips, which we added. We later found public pages supporting one of them; the other is still marked unverified. He also found two cut-offs too mild (the "tell someone where you are going" and "bring a warm drink" tips), and we lowered both to freezing. This was a wording and threshold review, not a clinical one, and the app says so.
